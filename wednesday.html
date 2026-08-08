@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wednesday Family Menu - Nefis Kitchen</title>
+  <meta name="description" content="Wednesday family meal planner. Danish mackerel, scrambled eggs, chicken veg stir-fry, and melon slices.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="recipes/weekly_menu.md" target="_blank" class="nav-link">Raw Plan (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="hero-tagline">Day Plan Overview</div>
+      <h1><span>Wednesday: Danish Mackerel & Roasted Veg</span></h1>
+      <p class="hero-subtitle">Featuring: <strong>Danish Mackerel Fillet</strong>. Formulated using your Lidl shopping receipt with kid-approved alternatives.</p>
+      
+      <!-- Day Navigation Bar -->
+      <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 15px;">
+        <a href="monday.html" class="cat-btn">Mon</a>
+        <a href="tuesday.html" class="cat-btn">Tue</a>
+        <a href="wednesday.html" class="cat-btn active">Wed</a>
+        <a href="thursday.html" class="cat-btn">Thu</a>
+        <a href="friday.html" class="cat-btn">Fri</a>
+        <a href="saturday.html" class="cat-btn">Sat</a>
+        <a href="sunday.html" class="cat-btn">Sun</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 800px;">
+    
+    <div class="day-detail-panel" style="margin-bottom: 30px;">
+      
+      <!-- Breakfast -->
+      <div class="meal-block" id="meal-breakfast">
+        <div class="meal-header">
+          <div class="meal-type breakfast">
+            <i data-lucide="coffee" style="width:14px;height:14px;"></i>
+            <span>Breakfast</span>
+          </div>
+        </div>
+        <div class="meal-name">Scrambled Eggs on Toast</div>
+        <div class="meal-desc">Fluffy eggs scrambled with butter and milk on the Stove, piled high on toast.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">12 FR Large Eggs (Lidl)</span>
+          <span class="ing-tag store-lidl">Whole Milk (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Very soft scrambled eggs are perfect for a quick school morning breakfast.</div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="meal-block" id="meal-lunch">
+        <div class="meal-header">
+          <div class="meal-type lunch">
+            <i data-lucide="soup" style="width:14px;height:14px;"></i>
+            <span>Lunch</span>
+          </div>
+        </div>
+        <div class="meal-name">Chicken & Veg Stir-Fry</div>
+        <div class="meal-desc">Quick stir-fry using leftover roast chicken from Tuesday combined with a fresh stir-fry bowl.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Chicken Thigh Fillet (Lidl - Leftover)</span>
+          <span class="ing-tag store-lidl">Stir Fry Bowl (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Pick out kid-friendly vegetables like carrots and baby corn.</div>
+        </div>
+      </div>
+
+      <!-- Dinner -->
+      <div class="meal-block" id="meal-dinner">
+        <div class="meal-header">
+          <div class="meal-type dinner">
+            <i data-lucide="cooking-pot" style="width:14px;height:14px;"></i>
+            <span>Dinner</span>
+          </div>
+        </div>
+        <div class="meal-name">Mackerel Fillet with Roasted Carrots & Lettuce Salad</div>
+        <div class="meal-desc">Mackerel fillets baked or pan-cooked, served with sweet roasted carrots and a crisp salad.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Danish Mackerel Fillet (Lidl)</span>
+          <span class="ing-tag store-lidl">Carrots (Lidl)</span>
+          <span class="ing-tag store-lidl">Iceberg Lettuce (Lidl)</span>
+          <span class="ing-tag store-lidl">Cherry Tomatoes (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Make sure all bones are fully removed from the mackerel. Kids might prefer carrots sliced into chips.</div>
+        </div>
+      </div>
+
+      <!-- Snack -->
+      <div class="meal-block" id="meal-snack">
+        <div class="meal-header">
+          <div class="meal-type snack">
+            <i data-lucide="cookie" style="width:14px;height:14px;"></i>
+            <span>Snack</span>
+          </div>
+        </div>
+        <div class="meal-name">Galia Melon Slices</div>
+        <div class="meal-desc">Refreshing, hydrating melon slices, chilled in the fridge.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Galia Melon (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Cut melon into easy-to-hold wedges.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Feedback Section -->
+    <section class="feedback-section">
+      <h3><i data-lucide="message-square"></i>Share & Give Feedback</h3>
+      <p style="font-size:14px; color: var(--text-muted); margin-bottom: 15px;">
+        Leave comments about Wednesday's menu choices. Your feedback is stored locally for family review!
+      </p>
+
+      <form class="feedback-form" id="feedbackForm">
+        <div class="feedback-input-row">
+          <input type="text" id="feedbackName" class="feedback-input" placeholder="Your Name" required>
+        </div>
+        <textarea id="feedbackText" class="feedback-input" placeholder="What do you think of this menu?" required></textarea>
+        <button type="submit" class="feedback-submit-btn">Submit Feedback</button>
+      </form>
+
+      <h4 style="font-family:var(--font-title); font-size:15px; margin-bottom: 10px;">Family Comments:</h4>
+      <div class="feedback-list" id="feedbackList">
+        <!-- Feedbacks will be populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI. Location: CB11BB, Saffron Walden.</p>
+    </div>
+  </footer>
+
+  <script>
+    const dayKey = 'feedback-wednesday';
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('feedbackName');
+    const textInput = document.getElementById('feedbackText');
+    const list = document.getElementById('feedbackList');
+
+    const defaultComments = [
+      { name: "Dad", date: "Aug 8, 2026", text: "Stir-fry was a great way to use up the leftover chicken." }
+    ];
+
+    function loadFeedbacks() {
+      let data = localStorage.getItem(dayKey);
+      if (!data) {
+        localStorage.setItem(dayKey, JSON.stringify(defaultComments));
+        data = JSON.stringify(defaultComments);
+      }
+      const comments = JSON.parse(data);
+      list.innerHTML = "";
+      
+      comments.forEach(c => {
+        const bubble = document.createElement('div');
+        bubble.className = 'feedback-bubble';
+        bubble.innerHTML = `
+          <div class="feedback-bubble-header">
+            <span class="feedback-bubble-name">${c.name}</span>
+            <span>${c.date}</span>
+          </div>
+          <p class="feedback-bubble-text">${c.text}</p>
+        `;
+        list.appendChild(bubble);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newComment = {
+        name: nameInput.value.trim(),
+        date: new Date().toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}),
+        text: textInput.value.trim()
+      };
+      
+      const current = JSON.parse(localStorage.getItem(dayKey) || "[]");
+      current.push(newComment);
+      localStorage.setItem(dayKey, JSON.stringify(current));
+      
+      nameInput.value = "";
+      textInput.value = "";
+      loadFeedbacks();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFeedbacks();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

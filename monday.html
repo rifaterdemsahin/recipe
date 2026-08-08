@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monday Family Menu - Nefis Kitchen</title>
+  <meta name="description" content="Monday family meal planner. Italian Linguine with Meatballs & Mushrooms, boiled eggs, pizza lunch, and grape yogurt snacks.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="recipes/weekly_menu.md" target="_blank" class="nav-link">Raw Plan (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="hero-tagline">Day Plan Overview</div>
+      <h1><span>Monday: Italian Kickoff</span></h1>
+      <p class="hero-subtitle">Featuring: <strong>Meatball & Mushroom Linguine</strong>. Formulated using your Lidl shopping receipt with kid-approved alternatives.</p>
+      
+      <!-- Day Navigation Bar -->
+      <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 15px;">
+        <a href="monday.html" class="cat-btn active">Mon</a>
+        <a href="tuesday.html" class="cat-btn">Tue</a>
+        <a href="wednesday.html" class="cat-btn">Wed</a>
+        <a href="thursday.html" class="cat-btn">Thu</a>
+        <a href="friday.html" class="cat-btn">Fri</a>
+        <a href="saturday.html" class="cat-btn">Sat</a>
+        <a href="sunday.html" class="cat-btn">Sun</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 800px;">
+    
+    <div class="day-detail-panel" style="margin-bottom: 30px;">
+      
+      <!-- Breakfast -->
+      <div class="meal-block" id="meal-breakfast">
+        <div class="meal-header">
+          <div class="meal-type breakfast">
+            <i data-lucide="coffee" style="width:14px;height:14px;"></i>
+            <span>Breakfast</span>
+          </div>
+        </div>
+        <div class="meal-name">Boiled Eggs & Buttered Toast</div>
+        <div class="meal-desc">Lidl Large Free Range Eggs boiled soft/hard, served with toasted bread, butter, and a fresh glass of milk.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">12 FR Large Eggs (Lidl)</span>
+          <span class="ing-tag store-lidl">Whole Milk (Lidl)</span>
+          <span class="ing-tag store-pantry">Butter & Bread (Pantry)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Cut toast into soldiers for dipping! Fun and easy for the 4-year-old.</div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="meal-block" id="meal-lunch">
+        <div class="meal-header">
+          <div class="meal-type lunch">
+            <i data-lucide="soup" style="width:14px;height:14px;"></i>
+            <span>Lunch</span>
+          </div>
+        </div>
+        <div class="meal-name">Leftover Pizza & Cucumber Sticks</div>
+        <div class="meal-desc">Reheated Lidl Tomato & Cheese Pizza slices, paired with crunchy, hydrating cucumber spears.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Cheese Tomato Pizza (Lidl)</span>
+          <span class="ing-tag store-lidl">Cucumber (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Pre-slice cucumber into round coins or long fingers for easy snacking.</div>
+        </div>
+      </div>
+
+      <!-- Dinner -->
+      <div class="meal-block" id="meal-dinner">
+        <div class="meal-header">
+          <div class="meal-type dinner">
+            <i data-lucide="cooking-pot" style="width:14px;height:14px;"></i>
+            <span>Dinner</span>
+          </div>
+        </div>
+        <div class="meal-name">Italian Linguine with Meatballs & Mushrooms</div>
+        <div class="meal-desc">Nagyu meatballs cooked on the Stove with sautéed chestnut mushrooms and a rich tomato-garlic reduction, served over linguine.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Nagyu Meatballs (Lidl)</span>
+          <span class="ing-tag store-lidl">Chestnut Mushrooms (Lidl)</span>
+          <span class="ing-tag store-lidl">Italian Linguine (Lidl)</span>
+          <span class="ing-tag store-pantry">Tomato Paste (Pantry)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Cut meatballs in half for the 4-year-old. Toss pasta well to coat in sauce so it is easy to twirl.</div>
+        </div>
+      </div>
+
+      <!-- Snack -->
+      <div class="meal-block" id="meal-snack">
+        <div class="meal-header">
+          <div class="meal-type snack">
+            <i data-lucide="cookie" style="width:14px;height:14px;"></i>
+            <span>Snack</span>
+          </div>
+        </div>
+        <div class="meal-name">Fresh White Grapes & Greek Yogurt</div>
+        <div class="meal-desc">Nutritious and cooling bowl of thick Greek yogurt topped with sweet grapes.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">White Grapes (Lidl)</span>
+          <span class="ing-tag store-lidl">Greek Natural Yogurt (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Always cut grapes in half lengthwise for safety (4-year-old choking hazard prevention!).</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Feedback Section -->
+    <section class="feedback-section">
+      <h3><i data-lucide="message-square"></i>Share & Give Feedback</h3>
+      <p style="font-size:14px; color: var(--text-muted); margin-bottom: 15px;">
+        Leave comments about Monday's menu choices. Your feedback is stored locally for family review!
+      </p>
+
+      <form class="feedback-form" id="feedbackForm">
+        <div class="feedback-input-row">
+          <input type="text" id="feedbackName" class="feedback-input" placeholder="Your Name (e.g. Mom, Kid)" required>
+        </div>
+        <textarea id="feedbackText" class="feedback-input" placeholder="What do you think of this menu? E.g., 'Loved the meatballs!', 'Could we add garlic bread?'" required></textarea>
+        <button type="submit" class="feedback-submit-btn">Submit Feedback</button>
+      </form>
+
+      <h4 style="font-family:var(--font-title); font-size:15px; margin-bottom: 10px;">Family Comments:</h4>
+      <div class="feedback-list" id="feedbackList">
+        <!-- Feedbacks will be populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI. Location: CB11BB, Saffron Walden.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Handle LocalStorage Feedback System
+    const dayKey = 'feedback-monday';
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('feedbackName');
+    const textInput = document.getElementById('feedbackText');
+    const list = document.getElementById('feedbackList');
+
+    // Default feedbacks if local is empty to kickstart the system
+    const defaultComments = [
+      { name: "Dad", date: "Aug 8, 2026", text: "Meatballs were delicious. The mushrooms add a really nice depth to the linguine sauce." },
+      { name: "Mom", date: "Aug 8, 2026", text: "Make sure to cut the grapes in half for the 4yo! This is super important." }
+    ];
+
+    function loadFeedbacks() {
+      let data = localStorage.getItem(dayKey);
+      if (!data) {
+        localStorage.setItem(dayKey, JSON.stringify(defaultComments));
+        data = JSON.stringify(defaultComments);
+      }
+      const comments = JSON.parse(data);
+      list.innerHTML = "";
+      
+      comments.forEach(c => {
+        const bubble = document.createElement('div');
+        bubble.className = 'feedback-bubble';
+        bubble.innerHTML = `
+          <div class="feedback-bubble-header">
+            <span class="feedback-bubble-name">${c.name}</span>
+            <span>${c.date}</span>
+          </div>
+          <p class="feedback-bubble-text">${c.text}</p>
+        `;
+        list.appendChild(bubble);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newComment = {
+        name: nameInput.value.trim(),
+        date: new Date().toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}),
+        text: textInput.value.trim()
+      };
+      
+      const current = JSON.parse(localStorage.getItem(dayKey) || "[]");
+      current.push(newComment);
+      localStorage.setItem(dayKey, JSON.stringify(current));
+      
+      nameInput.value = "";
+      textInput.value = "";
+      loadFeedbacks();
+    });
+
+    // Start
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFeedbacks();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

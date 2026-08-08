@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friday Family Menu - Nefis Kitchen</title>
+  <meta name="description" content="Friday family meal planner. Kid-friendly fish fingers, adult beef kebabs, and fruit spiral lollies.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="recipes/weekly_menu.md" target="_blank" class="nav-link">Raw Plan (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="hero-tagline">Day Plan Overview</div>
+      <h1><span>Friday: Friday Fun Foods</span></h1>
+      <p class="hero-subtitle">Featuring: <strong>Fish Fingers (Kids) & BBQ Beef Kebabs (Adults)</strong>. Formulated using your Lidl shopping receipt with kid-approved alternatives.</p>
+      
+      <!-- Day Navigation Bar -->
+      <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 15px;">
+        <a href="monday.html" class="cat-btn">Mon</a>
+        <a href="tuesday.html" class="cat-btn">Tue</a>
+        <a href="wednesday.html" class="cat-btn">Wed</a>
+        <a href="thursday.html" class="cat-btn">Thu</a>
+        <a href="friday.html" class="cat-btn active">Fri</a>
+        <a href="saturday.html" class="cat-btn">Sat</a>
+        <a href="sunday.html" class="cat-btn">Sun</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 800px;">
+    
+    <div class="day-detail-panel" style="margin-bottom: 30px;">
+      
+      <!-- Breakfast -->
+      <div class="meal-block" id="meal-breakfast">
+        <div class="meal-header">
+          <div class="meal-type breakfast">
+            <i data-lucide="coffee" style="width:14px;height:14px;"></i>
+            <span>Breakfast</span>
+          </div>
+        </div>
+        <div class="meal-name">Mango Yogurt Smoothie</div>
+        <div class="meal-desc">A rich mango smoothie blended with Greek yogurt, milk, and sweet mango slices.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Loose Mango (Lidl)</span>
+          <span class="ing-tag store-lidl">Greek Natural Yogurt (Lidl)</span>
+          <span class="ing-tag store-lidl">Whole Milk (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Rich in vitamins, a fun and easy-to-drink smoothie to start the weekend.</div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="meal-block" id="meal-lunch">
+        <div class="meal-header">
+          <div class="meal-type lunch">
+            <i data-lucide="soup" style="width:14px;height:14px;"></i>
+            <span>Lunch</span>
+          </div>
+        </div>
+        <div class="meal-name">Lamb Kebab Pita Pockets</div>
+        <div class="meal-desc">Pita bread stuffed with leftover lamb kebab, shredded lettuce, and cucumber yogurt dip.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Minted Lamb Kebabs (Lidl)</span>
+          <span class="ing-tag store-lidl">Iceberg Lettuce (Lidl)</span>
+          <span class="ing-tag store-lidl">Greek Natural Yogurt (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Easy for children to hold without spilling the contents.</div>
+        </div>
+      </div>
+
+      <!-- Dinner -->
+      <div class="meal-block" id="meal-dinner">
+        <div class="meal-header">
+          <div class="meal-type dinner">
+            <i data-lucide="cooking-pot" style="width:14px;height:14px;"></i>
+            <span>Dinner</span>
+          </div>
+        </div>
+        <div class="meal-name">Fish Fingers (Kids) & BBQ Beef Kebabs (Adults)</div>
+        <div class="meal-desc">A custom Friday night menu: crispy cod fish fingers for the kids, and rich BBQ beef kebabs for adults.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Froz Cod Fish Finger (Lidl)</span>
+          <span class="ing-tag store-lidl">Beef Kebabs BBQ (Lidl)</span>
+          <span class="ing-tag store-lidl">Alexandros Potatoes (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> Bake fish fingers in the oven and make home-style fries in the Air Fryer using Alexandros potatoes.</div>
+        </div>
+      </div>
+
+      <!-- Snack -->
+      <div class="meal-block" id="meal-snack">
+        <div class="meal-header">
+          <div class="meal-type snack">
+            <i data-lucide="cookie" style="width:14px;height:14px;"></i>
+            <span>Snack</span>
+          </div>
+        </div>
+        <div class="meal-name">Fruit Spiral Lollies</div>
+        <div class="meal-desc">A Friday sweet treat to celebrate the end of the school week.</div>
+        <div class="meal-ingredients-tags">
+          <span class="ing-tag store-lidl">Fruit Spiral Lollies (Lidl)</span>
+        </div>
+        <div class="kid-friendly-note">
+          <i data-lucide="baby" style="width:14px;height:14px;"></i>
+          <div><strong>Kid Guide:</strong> A beloved treat for both kids. Brush teeth afterwards!</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Feedback Section -->
+    <section class="feedback-section">
+      <h3><i data-lucide="message-square"></i>Share & Give Feedback</h3>
+      <p style="font-size:14px; color: var(--text-muted); margin-bottom: 15px;">
+        Leave comments about Friday's menu choices. Your feedback is stored locally for family review!
+      </p>
+
+      <form class="feedback-form" id="feedbackForm">
+        <div class="feedback-input-row">
+          <input type="text" id="feedbackName" class="feedback-input" placeholder="Your Name" required>
+        </div>
+        <textarea id="feedbackText" class="feedback-input" placeholder="What do you think of this menu?" required></textarea>
+        <button type="submit" class="feedback-submit-btn">Submit Feedback</button>
+      </form>
+
+      <h4 style="font-family:var(--font-title); font-size:15px; margin-bottom: 10px;">Family Comments:</h4>
+      <div class="feedback-list" id="feedbackList">
+        <!-- Feedbacks will be populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI. Location: CB11BB, Saffron Walden.</p>
+    </div>
+  </footer>
+
+  <script>
+    const dayKey = 'feedback-friday';
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('feedbackName');
+    const textInput = document.getElementById('feedbackText');
+    const list = document.getElementById('feedbackList');
+
+    const defaultComments = [
+      { name: "Mom", date: "Aug 8, 2026", text: "Nice and easy combo dinner for a busy Friday night." }
+    ];
+
+    function loadFeedbacks() {
+      let data = localStorage.getItem(dayKey);
+      if (!data) {
+        localStorage.setItem(dayKey, JSON.stringify(defaultComments));
+        data = JSON.stringify(defaultComments);
+      }
+      const comments = JSON.parse(data);
+      list.innerHTML = "";
+      
+      comments.forEach(c => {
+        const bubble = document.createElement('div');
+        bubble.className = 'feedback-bubble';
+        bubble.innerHTML = `
+          <div class="feedback-bubble-header">
+            <span class="feedback-bubble-name">${c.name}</span>
+            <span>${c.date}</span>
+          </div>
+          <p class="feedback-bubble-text">${c.text}</p>
+        `;
+        list.appendChild(bubble);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newComment = {
+        name: nameInput.value.trim(),
+        date: new Date().toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}),
+        text: textInput.value.trim()
+      };
+      
+      const current = JSON.parse(localStorage.getItem(dayKey) || "[]");
+      current.push(newComment);
+      localStorage.setItem(dayKey, JSON.stringify(current));
+      
+      nameInput.value = "";
+      textInput.value = "";
+      loadFeedbacks();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFeedbacks();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
