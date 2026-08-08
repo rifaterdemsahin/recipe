@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nefis Kitchen - Smart Recipe Planner</title>
-  <meta name="description" content="A premium interactive cooking planner and recipe catalog featuring classic Turkish stews, fluffy rice, and homemade ice cream tailored to your kitchen tools.">
+  <title>Nefis Kitchen - Smart Recipe & Meal Planner</title>
+  <meta name="description" content="A premium interactive cooking planner and weekly menu catalog for a family of 4, based on ingredients from Lidl and supermarkets in Saffron Walden CB11BB.">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,7 +129,7 @@
       align-items: center;
       gap: 12px;
       flex-grow: 1;
-      max-width: 500px;
+      max-width: 450px;
     }
 
     .search-box {
@@ -169,7 +169,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       list-style: none;
     }
 
@@ -179,16 +179,22 @@
       font-size: 14px;
       font-weight: 500;
       transition: color var(--transition-speed) ease;
+      cursor: pointer;
     }
 
-    .nav-link:hover {
+    .nav-link:hover, .nav-link.active-view {
       color: #fff;
+    }
+
+    .nav-link.active-view {
+      border-bottom: 2px solid #ff6b6b;
+      padding-bottom: 4px;
     }
 
     /* Hero Banner */
     .hero {
       position: relative;
-      padding: 60px 0 40px;
+      padding: 50px 0 30px;
       text-align: center;
       overflow: hidden;
     }
@@ -208,7 +214,7 @@
 
     .hero-tagline {
       font-family: var(--font-title);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -220,7 +226,7 @@
 
     .hero h1 {
       font-family: var(--font-title);
-      font-size: 48px;
+      font-size: 44px;
       font-weight: 800;
       line-height: 1.2;
       margin-bottom: 16px;
@@ -235,9 +241,24 @@
 
     .hero-subtitle {
       color: var(--text-muted);
-      font-size: 16px;
-      max-width: 600px;
-      margin: 0 auto 32px;
+      font-size: 15px;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    /* Views container */
+    .view-content {
+      display: none;
+      animation: fadeIn var(--transition-speed) ease forwards;
+    }
+
+    .view-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Kitchen Inventory & Filter Dashboard */
@@ -246,7 +267,7 @@
       border: 1px solid var(--border-glow);
       border-radius: 24px;
       padding: 24px;
-      margin-bottom: 40px;
+      margin-bottom: 30px;
       backdrop-filter: blur(10px);
     }
 
@@ -257,6 +278,13 @@
       margin-bottom: 16px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title-left {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
@@ -264,20 +292,33 @@
       color: #ff6b6b;
     }
 
+    /* Saffron Walden Info Tag */
+    .store-badge {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* Interactive Tools Shelf */
     .tools-shelf {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .tool-chip {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 10px 16px;
-      font-size: 14px;
+      padding: 8px 14px;
+      font-size: 13px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -299,14 +340,8 @@
       box-shadow: 0 0 15px rgba(255, 107, 107, 0.1);
     }
 
-    .tool-chip.disabled-tool {
-      opacity: 0.4;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
     .tool-chip span.tool-status {
-      font-size: 11px;
+      font-size: 10px;
       padding: 2px 6px;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.1);
@@ -324,11 +359,11 @@
       gap: 10px;
       overflow-x: auto;
       padding-bottom: 8px;
-      scrollbar-width: none; /* Firefox */
+      scrollbar-width: none;
     }
 
     .categories-bar::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
+      display: none;
     }
 
     .cat-btn {
@@ -350,7 +385,7 @@
       border-color: #fff;
     }
 
-    /* Recipe Grid */
+    /* Recipes Grid */
     .recipe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -396,7 +431,6 @@
 
     .recipe-card-header {
       padding: 24px 24px 12px;
-      position: relative;
     }
 
     .recipe-badge {
@@ -469,9 +503,159 @@
       gap: 6px;
     }
 
-    .recipe-meta-item i {
-      width: 16px;
-      height: 16px;
+    /* Weekly Planner CSS */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .days-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-button {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition-speed) ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .day-button:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .day-button.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+    }
+
+    .day-button.active .day-name, .day-button.active .day-main-dish {
+      color: #fff;
+    }
+
+    .day-name {
+      font-family: var(--font-title);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .day-main-dish {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .day-detail-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .meal-block {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .meal-block:hover {
+      transform: scale(1.01);
+    }
+
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .meal-type {
+      font-family: var(--font-title);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meal-type.breakfast { color: #facc15; }
+    .meal-type.lunch { color: #38bdf8; }
+    .meal-type.dinner { color: #f43f5e; }
+    .meal-type.snack { color: #10b981; }
+
+    .meal-name {
+      font-family: var(--font-title);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .meal-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .meal-ingredients-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ing-tag {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: var(--text-main);
+    }
+
+    .ing-tag.store-lidl { border-color: #3b82f6; color: #60a5fa; } /* Lidl Blue */
+    .ing-tag.store-waitrose { border-color: #84cc16; color: #a3e635; } /* Waitrose Green */
+    .ing-tag.store-pantry { border-color: var(--border-glow); color: var(--text-muted); }
+
+    .kid-friendly-note {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #fbbf24;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .kid-friendly-note i {
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     /* Modal Styles */
@@ -722,9 +906,30 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 13px;
+      margin-top: 60px;
     }
 
     /* Media Queries for Responsiveness */
+    @media (max-width: 900px) {
+      .planner-layout {
+        grid-template-columns: 1fr;
+      }
+      .days-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+      }
+      .days-sidebar::-webkit-scrollbar {
+        display: none;
+      }
+      .day-button {
+        min-width: 140px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
     @media (max-width: 768px) {
       .nav-wrapper {
         flex-direction: column;
@@ -738,7 +943,7 @@
         margin-top: 8px;
       }
       .hero h1 {
-        font-size: 36px;
+        font-size: 32px;
       }
     }
   </style>
@@ -759,13 +964,13 @@
       <div class="search-nav-container">
         <div class="search-box">
           <i data-lucide="search"></i>
-          <input type="text" id="recipeSearch" class="search-input" placeholder="Search ingredients, tools, or names...">
+          <input type="text" id="recipeSearch" class="search-input" placeholder="Search meals, ingredients, or stores...">
         </div>
       </div>
 
       <ul class="nav-links">
-        <li><a href="#recipes" class="nav-link">Recipes</a></li>
-        <li><a href="#tools" class="nav-link">Kitchen Inventory</a></li>
+        <li><a id="navRecipes" class="nav-link active-view">Recipes</a></li>
+        <li><a id="navPlanner" class="nav-link">Weekly Planner</a></li>
         <li><a href="https://github.com/rifaterdemsahin/recipe" target="_blank" class="nav-link"><i data-lucide="github" style="width: 18px; height: 18px; vertical-align: middle;"></i></a></li>
       </ul>
     </div>
@@ -774,52 +979,90 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-tagline">Authentic Turkish & Homemade Delights</div>
-      <h1><span>Explore What You Can Cook Today</span></h1>
-      <p class="hero-subtitle">Interactive meal planner based on your available ingredients (potatoes, carrots, chickpeas, spinach) and kitchen appliances. Tick your available tools below to see what you can make!</p>
+      <div class="hero-tagline">Saffron Walden Family Meal Hub (CB11BB)</div>
+      <h1><span>Healthy Cooking Made Simple</span></h1>
+      <p class="hero-subtitle">Optimize your weekly Lidl grocery haul (£141.36) with balanced family meals. Easily filters recipes according to your available kitchen tools and top-up ideas from local stores.</p>
     </div>
   </section>
 
-  <!-- Interactive Controls Dashboard -->
+  <!-- Main View Container -->
   <main class="container">
-    <section class="dashboard-section" id="tools">
-      <div class="section-title">
-        <i data-lucide="wrench"></i>
-        <span>My Kitchen Tools & Appliances</span>
-      </div>
+    
+    <!-- View 1: Recipe Catalogue -->
+    <div id="recipeCatalogueView" class="view-content active">
       
-      <!-- Interactive Tool Filters -->
-      <div class="tools-shelf" id="toolsShelf">
-        <!-- Will be populated dynamically by JS -->
-      </div>
+      <!-- Interactive Tool Filters Shelf -->
+      <section class="dashboard-section" id="tools">
+        <div class="section-title">
+          <div class="section-title-left">
+            <i data-lucide="wrench"></i>
+            <span>Active Kitchen Inventory</span>
+          </div>
+          <span class="store-badge"><i data-lucide="map-pin" style="width:14px;height:14px;"></i>CB11BB (Saffron Walden)</span>
+        </div>
+        
+        <div class="tools-shelf" id="toolsShelf">
+          <!-- Populated by JS -->
+        </div>
 
-      <!-- Categories Navigation -->
-      <div class="section-title" style="margin-top: 24px; margin-bottom: 12px;">
-        <i data-lucide="filter"></i>
-        <span>Recipe Categories</span>
-      </div>
-      <div class="categories-bar" id="categoriesBar">
-        <button class="cat-btn active" data-category="all" id="catAll">All Dishes</button>
-        <button class="cat-btn" data-category="turkish stew" id="catStew">Turkish Stews</button>
-        <button class="cat-btn" data-category="dessert" id="catDessert">Desserts</button>
-        <button class="cat-btn" data-category="side" id="catSide">Sides</button>
-      </div>
-    </section>
+        <div class="section-title" style="margin-top: 24px; margin-bottom: 12px;">
+          <div class="section-title-left">
+            <i data-lucide="filter"></i>
+            <span>Course Filters</span>
+          </div>
+        </div>
+        <div class="categories-bar" id="categoriesBar">
+          <button class="cat-btn active" data-category="all" id="catAll">All Dishes</button>
+          <button class="cat-btn" data-category="turkish stew" id="catStew">Turkish Stews</button>
+          <button class="cat-btn" data-category="dessert" id="catDessert">Desserts</button>
+          <button class="cat-btn" data-category="side" id="catSide">Sides</button>
+        </div>
+      </section>
 
-    <!-- Recipes Catalog -->
-    <section id="recipes">
-      <div class="section-title" style="margin-bottom: 24px;">
-        <i data-lucide="utensils"></i>
-        <span>Available Recipes (<span id="recipeCount">0</span>)</span>
+      <section>
+        <div class="section-title" style="margin-bottom: 24px;">
+          <div class="section-title-left">
+            <i data-lucide="utensils"></i>
+            <span>Recipes Available (<span id="recipeCount">0</span>)</span>
+          </div>
+        </div>
+        <div class="recipe-grid" id="recipeGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- View 2: Weekly Meal Planner -->
+    <div id="weeklyPlannerView" class="view-content">
+      <section class="dashboard-section">
+        <div class="section-title">
+          <div class="section-title-left">
+            <i data-lucide="calendar"></i>
+            <span>Interactive Family Meal Planner (Family of 4)</span>
+          </div>
+          <span class="store-badge"><i data-lucide="shopping-cart" style="width:14px;height:14px;"></i>Lidl Receipt Budget-Friendly</span>
+        </div>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">
+          Caters to 2 Adults and 2 Kids (aged 10 & 4). Uses your £141.36 Lidl shopping basket with smart local top-ups from Saffron Walden High Street.
+        </p>
+      </section>
+
+      <div class="planner-layout">
+        <!-- Sidebar Days navigation -->
+        <aside class="days-sidebar" id="daysSidebar">
+          <!-- Populated by JS -->
+        </aside>
+
+        <!-- Selected Day Details Panel -->
+        <section class="day-detail-panel" id="dayDetailPanel">
+          <!-- Populated dynamically by JS -->
+        </section>
       </div>
-      
-      <div class="recipe-grid" id="recipeGrid">
-        <!-- Will be populated dynamically by JS -->
-      </div>
-    </section>
+    </div>
+
   </main>
 
-  <!-- Modal detail view -->
+  <!-- Recipe Details Modal -->
   <div class="modal-overlay" id="recipeModalOverlay">
     <div class="modal-container" id="recipeModalContainer">
       <div class="modal-header">
@@ -868,12 +1111,12 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI.</p>
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI. Location: CB11BB, Saffron Walden.</p>
     </div>
   </footer>
 
   <script>
-    // Embedded Recipe Database
+    // Recipes database
     const recipesData = [
       {
         id: "rice",
@@ -1020,11 +1263,227 @@
       }
     ];
 
+    // Weekly Menu Database
+    const weeklyMenuData = [
+      {
+        day: "Monday",
+        mainDish: "Meatball & Mushroom Linguine",
+        meals: {
+          breakfast: {
+            name: "Boiled Eggs & Buttered Toast",
+            desc: "Lidl Large Free Range Eggs boiled, served with toast and whole milk.",
+            ingredients: ["12 FR Large Eggs (Lidl)", "Whole Milk (Lidl)", "Butter & Bread (Pantry)"],
+            kids: "Cut toast into soldiers for dipping! Fun and easy for the 4-year-old."
+          },
+          lunch: {
+            name: "Leftover Pizza & Cucumber Sticks",
+            desc: "Reheated Lidl Tomato & Cheese Pizza slices, paired with hydrating cucumber slices.",
+            ingredients: ["Cheese Tomato Pizza (Lidl)", "Cucumber (Lidl)"],
+            kids: "Pre-slice cucumber into round coins or long fingers."
+          },
+          dinner: {
+            name: "Italian Linguine with Meatballs & Mushrooms",
+            desc: "Nagyu meatballs cooked on the Stove with chestnut mushrooms and a rich tomato reduction, served over linguine.",
+            ingredients: ["Nagyu Meatballs (Lidl)", "Chestnut Mushrooms (Lidl)", "Italian Linguine (Lidl)", "Tomato Paste (Pantry)"],
+            kids: "Cut meatballs in half for the 4-year-old. Toss pasta well to coat in sauce."
+          },
+          snack: {
+            name: "Fresh White Grapes & Greek Yogurt",
+            desc: "Nutritious and cooling bowl of thick Greek yogurt topped with sweet grapes.",
+            ingredients: ["White Grapes (Lidl)", "Greek Natural Yogurt (Lidl)"],
+            kids: "Always cut grapes in half lengthwise for safety (4-year-old choking hazard prevention!)."
+          }
+        }
+      },
+      {
+        day: "Tuesday",
+        mainDish: "Chicken Thigh & Potato Roast",
+        meals: {
+          breakfast: {
+            name: "Mango & Greek Yogurt Bowl",
+            desc: "Creamy Greek yogurt topped with diced fresh mango and a drizzle of honey.",
+            ingredients: ["Loose Mango (Lidl)", "Greek Natural Yogurt (Lidl)"],
+            kids: "Mango cubes are naturally sweet and colorful, highly appealing to toddlers."
+          },
+          lunch: {
+            name: "Egg Salad Burger Buns",
+            desc: "Boiled eggs mashed with Greek yogurt, herbs, and seasonings, served inside soft burger buns.",
+            ingredients: ["12 FR Large Eggs (Lidl)", "Burger Buns Natural (Lidl)", "Greek Natural Yogurt (Lidl)"],
+            kids: "Cut the burger bun sandwich in half for smaller hands."
+          },
+          dinner: {
+            name: "Crispy Chicken Thighs & Roasted Potatoes",
+            desc: "Chicken thigh fillets pan-seared on the Stove with crispy air-fried potatoes and roasted carrots.",
+            ingredients: ["Chicken Thigh Fillet (Lidl)", "Alexandros Potatoes (Lidl)", "Carrots (Lidl)"],
+            kids: "Slice chicken thighs into bite-size nuggets. Serve with a dollop of Heinz burger sauce on the side."
+          },
+          snack: {
+            name: "Apple Juice & Chocolate Biscuits",
+            desc: "A sweet mid-afternoon treat of Lidl chocolate biscuits and apple juice.",
+            ingredients: ["Apple Juice (Lidl)", "Chocolate Biscuits (Lidl)"],
+            kids: "Limit to 1 biscuit per child and dilute apple juice with 50% water."
+          }
+        }
+      },
+      {
+        day: "Wednesday",
+        mainDish: "Danish Mackerel & Roasted Veg",
+        meals: {
+          breakfast: {
+            name: "Scrambled Eggs on Toast",
+            desc: "Fluffy eggs scrambled with butter and milk on the Stove, piled high on toast.",
+            ingredients: ["12 FR Large Eggs (Lidl)", "Whole Milk (Lidl)"],
+            kids: "Very soft scrambled eggs are perfect for a quick school morning breakfast."
+          },
+          lunch: {
+            name: "Chicken & Veg Stir-Fry",
+            desc: "Quick stir-fry using leftover roast chicken from Tuesday combined with a fresh stir-fry bowl.",
+            ingredients: ["Chicken Thigh Fillet (Lidl - Leftover)", "Stir Fry Bowl (Lidl)"],
+            kids: "Pick out kid-friendly vegetables like carrots and baby corn."
+          },
+          dinner: {
+            name: "Mackerel Fillet with Roasted Carrots & Lettuce Salad",
+            desc: "Mackerel fillets baked or pan-cooked, served with sweet roasted carrots and a crisp salad.",
+            ingredients: ["Danish Mackerel Fillet (Lidl)", "Carrots (Lidl)", "Iceberg Lettuce (Lidl)", "Cherry Tomatoes (Lidl)"],
+            kids: "Make sure all bones are fully removed from the mackerel. Kids might prefer carrots sliced into chips."
+          },
+          snack: {
+            name: "Galia Melon Slices",
+            desc: "Refreshing, hydrating melon slices, chilled in the fridge.",
+            ingredients: ["Galia Melon (Lidl)"],
+            kids: "Cut melon into easy-to-hold wedges."
+          }
+        }
+      },
+      {
+        day: "Thursday",
+        mainDish: "Minted Lamb Kebabs & Salad",
+        meals: {
+          breakfast: {
+            name: "Fruit & Milk Smoothie",
+            desc: "Smoothie blended with whole milk, fresh melon, and honey.",
+            ingredients: ["Whole Milk (Lidl)", "Galia Melon (Lidl)"],
+            kids: "Serve in a colorful cup with a straw."
+          },
+          lunch: {
+            name: "Mackerel & Salad Wrap",
+            desc: "Leftover mackerel flaked into a wrap with lettuce, tomatoes, and yogurt-herb dressing.",
+            ingredients: ["Danish Mackerel Fillet (Lidl)", "Iceberg Lettuce (Lidl)", "Greek Natural Yogurt (Lidl)", "Flatbreads (Tesco/Waitrose)"],
+            kids: "A great school lunch for the 10-year-old."
+          },
+          dinner: {
+            name: "Minted Lamb Kebabs with Fluffy Rice",
+            desc: "Delicious minted lamb kebabs grilled on the Stove, paired with rice and a tomato-cucumber salad.",
+            ingredients: ["Minted Lamb Kebabs (Lidl)", "Cucumber (Lidl)", "Baby Plum Tomatoes (Lidl)", "Rice (Pantry)"],
+            kids: "Serve kebab meat off the wooden skewers for safety. Kids love mixing it with fluffy rice."
+          },
+          snack: {
+            name: "Activia Yogurt & Hazelnuts",
+            desc: "Berry Activia yogurt cups with a small handful of roasted hazelnuts.",
+            ingredients: ["Activia 0% Berry (Lidl)", "Roasted Hazelnuts (Lidl)"],
+            kids: "Finely chop hazelnuts or serve whole for the 10-year-old only (avoid whole nuts for the 4-year-old)."
+          }
+        }
+      },
+      {
+        day: "Friday",
+        mainDish: "Fish Fingers / BBQ Kebabs Night",
+        meals: {
+          breakfast: {
+            name: "Mango Yogurt Smoothie",
+            desc: "A rich mango smoothie blended with Greek yogurt, milk, and sweet mango slices.",
+            ingredients: ["Loose Mango (Lidl)", "Greek Natural Yogurt (Lidl)", "Whole Milk (Lidl)"],
+            kids: "Rich in vitamins, a fun way to start the weekend."
+          },
+          lunch: {
+            name: "Lamb Kebab Pita Pockets",
+            desc: "Pita bread stuffed with leftover lamb kebab, shredded lettuce, and cucumber yogurt dip.",
+            ingredients: ["Minted Lamb Kebabs (Lidl)", "Iceberg Lettuce (Lidl)", "Greek Natural Yogurt (Lidl)"],
+            kids: "Easy for children to hold without spilling the contents."
+          },
+          dinner: {
+            name: "Fish Fingers (Kids) & BBQ Beef Kebabs (Adults)",
+            desc: "A custom Friday night menu: crispy cod fish fingers for the kids, and rich BBQ beef kebabs for adults.",
+            ingredients: ["Froz Cod Fish Finger (Lidl)", "Beef Kebabs BBQ (Lidl)", "Alexandros Potatoes (Lidl)"],
+            kids: "Bake fish fingers in the oven and make home-style fries in the Air Fryer using Alexandros potatoes."
+          },
+          snack: {
+            name: "Fruit Spiral Lollies",
+            desc: "A Friday sweet treat to celebrate the end of the school week.",
+            ingredients: ["Fruit Spiral Lollies (Lidl)"],
+            kids: "A beloved treat for both kids. Brush teeth afterwards!"
+          }
+        }
+      },
+      {
+        day: "Saturday",
+        mainDish: "Comforting Pizza Night",
+        meals: {
+          breakfast: {
+            name: "Weekend Fried Eggs & Mushrooms",
+            desc: "Fried eggs cooked in butter with sautéed chestnut mushrooms on the Stove.",
+            ingredients: ["12 FR Large Eggs (Lidl)", "Chestnut Mushrooms (Lidl)"],
+            kids: "Sauté mushrooms sliced thin so they are easy to chew."
+          },
+          lunch: {
+            name: "Fish Finger Sandwiches",
+            desc: "Remaining fish fingers in toasted burger buns with lettuce and burger sauce.",
+            ingredients: ["Froz Cod Fish Finger (Lidl)", "Burger Buns Natural (Lidl)", "Iceberg Lettuce (Lidl)", "Heinz Burger Sauce (Lidl)"],
+            kids: "Use ketchup instead of burger sauce if they prefer milder flavors."
+          },
+          dinner: {
+            name: "Family Pizza & Salad Night",
+            desc: "Lidl Cheese & Tomato Pizza baked crispy, served with a big side salad of lettuce, cucumber, and baby tomatoes.",
+            ingredients: ["Cheese Tomato Pizza (Lidl)", "Iceberg Lettuce (Lidl)", "Cucumber (Lidl)", "Cherry Tomatoes (Lidl)"],
+            kids: "Cut pizza into small, kid-friendly squares instead of large triangular wedges."
+          },
+          snack: {
+            name: "Double Chocolate Muffin",
+            desc: "Indulgent double chocolate muffin from the bakery section.",
+            ingredients: ["Double Chocolate Muffin (Lidl)"],
+            kids: "Split one muffin between the two kids to manage sugar intake."
+          }
+        }
+      },
+      {
+        day: "Sunday",
+        mainDish: "Family Chicken & Vegetable Stew",
+        meals: {
+          breakfast: {
+            name: "Family Pancake Feast",
+            desc: "Pancakes made from scratch using milk, eggs, flour, and sugar, cooked on the Stove.",
+            ingredients: ["Whole Milk (Lidl)", "12 FR Large Eggs (Lidl)", "Flour & Sugar (Pantry)"],
+            kids: "Top with sliced grapes or mango cubes instead of syrup."
+          },
+          lunch: {
+            name: "Kids Snack Platter",
+            desc: "A kid-friendly platter with boiled eggs, melon slices, grape halves, cucumber sticks, and toast.",
+            ingredients: ["12 FR Large Eggs (Lidl)", "Galia Melon (Lidl)", "White Grapes (Lidl)", "Cucumber (Lidl)"],
+            kids: "Let the kids choose and pick their favorite items from the board."
+          },
+          dinner: {
+            name: "Chicken, Potato & Carrot Stew",
+            desc: "Comforting slow-simmered stew on the Stove with chicken thigh fillets, potatoes, carrots, onions, and tomato paste.",
+            ingredients: ["Chicken Thigh Fillet (Lidl)", "Alexandros Potatoes (Lidl)", "Carrots (Lidl)", "Tomato Paste (Pantry)"],
+            kids: "The vegetables become very soft and tender, making it easy and comforting for the 4-year-old."
+          },
+          snack: {
+            name: "Greek Yogurt with Berries",
+            desc: "Activia berry yogurt with some fresh grapes.",
+            ingredients: ["Activia 0% Berry (Lidl)", "White Grapes (Lidl)"],
+            kids: "High-protein snack before bedtime."
+          }
+        }
+      }
+    ];
+
     // State Variables
+    let activeView = "recipes"; // or "planner"
     let selectedCategory = "all";
     let searchQuery = "";
+    let activePlannerDay = "Monday";
     
-    // Tools State: User starts with all tools enabled
+    // Tools State
     const toolsState = {
       "stove": { name: "Stove", icon: "flame", active: true, usage: "Cooking stews/rice" },
       "fridge": { name: "Fridge", icon: "refrigerator", active: true, usage: "Chilling dairy & fresh storage" },
@@ -1035,11 +1494,19 @@
     };
 
     // DOM Elements
+    const navRecipes = document.getElementById("navRecipes");
+    const navPlanner = document.getElementById("navPlanner");
+    const recipeCatalogueView = document.getElementById("recipeCatalogueView");
+    const weeklyPlannerView = document.getElementById("weeklyPlannerView");
     const toolsShelf = document.getElementById("toolsShelf");
     const categoriesBar = document.getElementById("categoriesBar");
     const recipeSearch = document.getElementById("recipeSearch");
     const recipeGrid = document.getElementById("recipeGrid");
     const recipeCountElement = document.getElementById("recipeCount");
+    
+    // Planner specific elements
+    const daysSidebar = document.getElementById("daysSidebar");
+    const dayDetailPanel = document.getElementById("dayDetailPanel");
     
     // Modal Elements
     const modalOverlay = document.getElementById("recipeModalOverlay");
@@ -1057,6 +1524,8 @@
     function init() {
       renderTools();
       renderRecipes();
+      renderPlannerDays();
+      renderDayDetail();
       setupEventListeners();
       lucide.createIcons();
     }
@@ -1086,26 +1555,18 @@
       });
     }
 
-    // Render Recipes
+    // Render Recipes Grid
     function renderRecipes() {
-      // Filter recipes based on:
-      // 1. Search Query (name, turkish name, description, ingredients, tools)
-      // 2. Active tools (all tools required by the recipe must be active)
-      // 3. Category
-      
       const filtered = recipesData.filter(recipe => {
-        // Category Filter
         if (selectedCategory !== "all" && recipe.category !== selectedCategory) {
           return false;
         }
 
-        // Tools Filter: The recipe can only be made if all its required tools are active
         const hasAllTools = recipe.tools.every(toolKey => toolsState[toolKey] && toolsState[toolKey].active);
         if (!hasAllTools) {
           return false;
         }
 
-        // Search Filter
         if (searchQuery.trim() !== "") {
           const q = searchQuery.toLowerCase();
           const matchTitle = recipe.title.toLowerCase().includes(q);
@@ -1125,7 +1586,7 @@
         recipeGrid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
             <i data-lucide="search-code" style="width: 48px; height: 48px; margin-bottom: 12px; color: var(--text-muted);"></i>
-            <p style="font-size: 16px; font-weight: 500;">No recipes matches your current filters or active tools.</p>
+            <p style="font-size: 16px; font-weight: 500;">No recipes match your current filters or active tools.</p>
             <p style="font-size: 14px; margin-top: 8px;">Try activating more tools in your shelf or widening your search.</p>
           </div>
         `;
@@ -1172,7 +1633,121 @@
       lucide.createIcons();
     }
 
-    // Open Modal
+    // Render Weekly Planner Days Sidebar
+    function renderPlannerDays() {
+      daysSidebar.innerHTML = "";
+      
+      // Filter days based on search query if any
+      const filteredDays = weeklyMenuData.filter(dayObj => {
+        if (searchQuery.trim() === "") return true;
+        const q = searchQuery.toLowerCase();
+        const matchDayName = dayObj.day.toLowerCase().includes(q);
+        const matchMainDish = dayObj.mainDish.toLowerCase().includes(q);
+        const matchMeals = Object.values(dayObj.meals).some(meal => {
+          return meal.name.toLowerCase().includes(q) || 
+                 meal.desc.toLowerCase().includes(q) ||
+                 meal.ingredients.some(ing => ing.toLowerCase().includes(q));
+        });
+        return matchDayName || matchMainDish || matchMeals;
+      });
+
+      if (filteredDays.length === 0) {
+        daysSidebar.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">No match</p>`;
+        return;
+      }
+
+      filteredDays.forEach(dayObj => {
+        const btn = document.createElement("button");
+        btn.className = `day-button ${dayObj.day === activePlannerDay ? 'active' : ''}`;
+        btn.id = `day-btn-${dayObj.day.toLowerCase()}`;
+        btn.innerHTML = `
+          <div>
+            <div class="day-name">${dayObj.day}</div>
+            <div class="day-main-dish">${dayObj.mainDish}</div>
+          </div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+        `;
+        
+        btn.addEventListener("click", () => {
+          activePlannerDay = dayObj.day;
+          renderPlannerDays();
+          renderDayDetail();
+          lucide.createIcons();
+        });
+        
+        daysSidebar.appendChild(btn);
+      });
+    }
+
+    // Render Selected Day Detail Panel
+    function renderDayDetail() {
+      const dayObj = weeklyMenuData.find(d => d.day === activePlannerDay);
+      if (!dayObj) {
+        dayDetailPanel.innerHTML = `
+          <div style="text-align:center; padding: 40px; color:var(--text-muted);">
+            <p>Select a day to view family meal planning details.</p>
+          </div>
+        `;
+        return;
+      }
+
+      dayDetailPanel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glow); padding-bottom:15px;">
+          <div>
+            <h2 style="font-family:var(--font-title); font-size:28px; font-weight:800; color:#fff;">${dayObj.day} Menu</h2>
+            <p style="color:var(--text-muted); font-size:14px;">Featuring: ${dayObj.mainDish}</p>
+          </div>
+          <span class="store-badge" style="background:rgba(255, 107, 107, 0.1); border-color:#ff6b6b; color:#ff6b6b;">
+            <i data-lucide="heart" style="width:14px;height:14px;"></i>2 Kids (10 & 4) Approved
+          </span>
+        </div>
+      `;
+
+      const mealTypes = ['breakfast', 'lunch', 'dinner', 'snack'];
+      mealTypes.forEach(type => {
+        const meal = dayObj.meals[type];
+        if (!meal) return;
+        
+        let typeIcon = "coffee";
+        if (type === "lunch") typeIcon = "soup";
+        if (type === "dinner") typeIcon = "cooking-pot";
+        if (type === "snack") typeIcon = "cookie";
+
+        const block = document.createElement("div");
+        block.className = "meal-block";
+        block.id = `meal-${type}`;
+        
+        // Build ingredient tags
+        const tagsHTML = meal.ingredients.map(ing => {
+          let storeClass = "store-pantry";
+          if (ing.includes("(Lidl)")) storeClass = "store-lidl";
+          if (ing.includes("(Tesco/Waitrose)")) storeClass = "store-waitrose";
+          return `<span class="ing-tag ${storeClass}">${ing}</span>`;
+        }).join("");
+
+        block.innerHTML = `
+          <div class="meal-header">
+            <div class="meal-type ${type}">
+              <i data-lucide="${typeIcon}" style="width:14px;height:14px;"></i>
+              <span>${type}</span>
+            </div>
+          </div>
+          <div class="meal-name">${meal.name}</div>
+          <div class="meal-desc">${meal.desc}</div>
+          <div class="meal-ingredients-tags">
+            ${tagsHTML}
+          </div>
+          <div class="kid-friendly-note">
+            <i data-lucide="baby" style="width:14px;height:14px;"></i>
+            <div><strong>Kid Guide (10 & 4yo):</strong> ${meal.kids}</div>
+          </div>
+        `;
+
+        dayDetailPanel.appendChild(block);
+      });
+    }
+
+    // Open Recipe Modal
     function openRecipeModal(recipe) {
       modalTitle.textContent = recipe.title;
       modalTurkishTitle.textContent = recipe.turkishTitle;
@@ -1204,7 +1779,7 @@
         modalIngredients.appendChild(li);
       });
 
-      // Populate Steps with progress click
+      // Populate Steps
       modalSteps.innerHTML = "";
       recipe.steps.forEach((step, index) => {
         const li = document.createElement("li");
@@ -1219,7 +1794,6 @@
         
         li.addEventListener("click", () => {
           li.classList.toggle("completed");
-          // Mark next one active if completed
           if (li.classList.contains("completed")) {
             li.classList.remove("active");
             const next = li.nextElementSibling;
@@ -1234,22 +1808,49 @@
       });
 
       modalOverlay.classList.add("open");
-      document.body.style.overflow = "hidden"; // disable scroll background
+      document.body.style.overflow = "hidden";
       lucide.createIcons();
     }
 
     // Close Modal
     function closeModal() {
       modalOverlay.classList.remove("open");
-      document.body.style.overflow = ""; // enable scroll
+      document.body.style.overflow = "";
     }
 
     // Event Listeners Setup
     function setupEventListeners() {
-      // Search Bar Input
+      // Views toggles
+      navRecipes.addEventListener("click", (e) => {
+        e.preventDefault();
+        activeView = "recipes";
+        navRecipes.classList.add("active-view");
+        navPlanner.classList.remove("active-view");
+        recipeCatalogueView.classList.add("active");
+        weeklyPlannerView.classList.remove("active");
+      });
+
+      navPlanner.addEventListener("click", (e) => {
+        e.preventDefault();
+        activeView = "planner";
+        navPlanner.classList.add("active-view");
+        navRecipes.classList.remove("active-view");
+        weeklyPlannerView.classList.add("active");
+        recipeCatalogueView.classList.remove("active");
+        // Trigger initial planner render
+        renderPlannerDays();
+        renderDayDetail();
+        lucide.createIcons();
+      });
+
+      // Search Bar input
       recipeSearch.addEventListener("input", (e) => {
         searchQuery = e.target.value;
-        renderRecipes();
+        if (activeView === "recipes") {
+          renderRecipes();
+        } else {
+          renderPlannerDays();
+        }
       });
 
       // Category filter buttons
@@ -1278,7 +1879,7 @@
         }
       });
 
-      // Logo/brand click resets all
+      // Logo click resets all
       document.getElementById("brandLink").addEventListener("click", (e) => {
         e.preventDefault();
         recipeSearch.value = "";
@@ -1290,6 +1891,14 @@
         // Reset tools to true
         Object.keys(toolsState).forEach(k => toolsState[k].active = true);
         renderTools();
+        
+        // Switch back to recipe view
+        activeView = "recipes";
+        navRecipes.classList.add("active-view");
+        navPlanner.classList.remove("active-view");
+        recipeCatalogueView.classList.add("active");
+        weeklyPlannerView.classList.remove("active");
+        
         renderRecipes();
       });
     }
