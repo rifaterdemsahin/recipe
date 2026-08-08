@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lidl Shopping List - Nefis Kitchen</title>
+  <meta name="description" content="Interactive Lidl shopping list with cookie-persisted custom items and shareable unique links.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .shopping-section {
+      margin-bottom: 24px;
+    }
+    .shopping-section-title {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: #ff8e53;
+      border-bottom: 1px solid var(--border-glow);
+      padding-bottom: 6px;
+    }
+    .shopping-list-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .shopping-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .shopping-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .shopping-item.checked {
+      opacity: 0.5;
+      background: rgba(16, 185, 129, 0.03);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+    .shopping-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .shopping-item-name {
+      font-size: 14px;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    .shopping-item.checked .shopping-item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .delete-item-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .delete-item-btn:hover {
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.1);
+    }
+    .toast-notification {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all var(--transition-speed) ease;
+      pointer-events: none;
+    }
+    .toast-notification.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="recipes/weekly_menu.md" target="_blank" class="nav-link">Raw Plan (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="hero-tagline">My Weekly Groceries</div>
+      <h1><span>Lidl Shopping Checklist</span></h1>
+      <p class="hero-subtitle">Interactive list mapped to your £141.36 Lidl shopping receipt. Add custom items, save to cookie, and generate a unique link to share with family!</p>
+      
+      <div style="display: flex; justify-content: center; gap: 12px; margin-top: 15px;">
+        <button class="share-link-btn" id="shareListBtn">
+          <i data-lucide="link"></i>Generate Unique Link
+        </button>
+        <button class="share-link-btn" id="resetListBtn" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-muted);">
+          <i data-lucide="rotate-ccw"></i>Reset List
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 900px; margin-bottom: 60px;">
+    
+    <div class="day-detail-panel" style="padding: 30px;">
+      
+      <!-- Dairy Section -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title">🥛 Dairy & Eggs</h3>
+        <div class="shopping-list-items" id="section-dairy">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Meat & Fish Section -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title">🥩 Meat & Fish</h3>
+        <div class="shopping-list-items" id="section-meat">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Fresh Produce Section -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title">🥬 Fresh Produce</h3>
+        <div class="shopping-list-items" id="section-produce">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Bakery & Grains -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title">🍞 Grains & Bakery</h3>
+        <div class="shopping-list-items" id="section-grains">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Pantry & Processed -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title">🥫 Pantry & Processed</h3>
+        <div class="shopping-list-items" id="section-pantry">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Household Section -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title">🧽 Household & Other</h3>
+        <div class="shopping-list-items" id="section-household">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- "Other" Cookie-persisted Section -->
+      <div class="shopping-section">
+        <h3 class="shopping-section-title" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.2);">📝 Other Custom Items (Cookie-persisted)</h3>
+        
+        <!-- Add other item form -->
+        <form id="addOtherForm" class="feedback-form" style="margin-bottom: 20px; display: flex; flex-direction: row; gap: 10px;">
+          <input type="text" id="otherItemInput" class="feedback-input" placeholder="E.g. Detergent, Toilet paper, Garlic bread..." style="flex: 1;" required>
+          <button type="submit" class="feedback-submit-btn" style="align-self: auto; white-space: nowrap;">+ Add Item</button>
+        </form>
+
+        <div class="shopping-list-items" id="section-other">
+          <!-- Populated by JS and cookies -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Toast Toast -->
+  <div class="toast-notification" id="toast">
+    <i data-lucide="check" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;"></i>
+    <span id="toastMsg">Unique link copied to clipboard!</span>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI. Location: CB11BB, Saffron Walden.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Lidl Items Database
+    const lidlItems = [
+      { id: 0, name: "Whole Milk 4 pints (2x)", cat: "dairy" },
+      { id: 1, name: "12 FR Large Eggs", cat: "dairy" },
+      { id: 2, name: "Froz Cod Fish Fingers (3x)", cat: "meat" },
+      { id: 3, name: "Beef Kebabs BBQ", cat: "meat" },
+      { id: 4, name: "Roasted Hazelnuts", cat: "produce" },
+      { id: 5, name: "Chicken Thigh Fillet", cat: "meat" },
+      { id: 6, name: "Nagyu Meatballs", cat: "meat" },
+      { id: 7, name: "Minted Lamb Kebabs", cat: "meat" },
+      { id: 8, name: "Iceberg Lettuce (2x)", cat: "produce" },
+      { id: 9, name: "Corn Cobettes", cat: "produce" },
+      { id: 10, name: "Carrots", cat: "produce" },
+      { id: 11, name: "Cucumber (5x)", cat: "produce" },
+      { id: 12, name: "Cherry Tomatoes", cat: "produce" },
+      { id: 13, name: "Baby Plum Tomatoes", cat: "produce" },
+      { id: 14, name: "White Grapes", cat: "produce" },
+      { id: 15, name: "Burger Buns Natural", cat: "grains" },
+      { id: 16, name: "Italian Linguine", cat: "grains" },
+      { id: 17, name: "Chestnut Mushrooms", cat: "produce" },
+      { id: 18, name: "Stir Fry Bowl (2x)", cat: "produce" },
+      { id: 19, name: "Activia Mixed Fruits", char: "pantry", cat: "pantry" },
+      { id: 20, name: "Activia 0% Berry", cat: "pantry" },
+      { id: 21, name: "Massaman Slices", cat: "pantry" },
+      { id: 22, name: "Loose Mango", cat: "produce" },
+      { id: 23, name: "Apple Juice", cat: "pantry" },
+      { id: 24, name: "Chocolate Biscuits", cat: "pantry" },
+      { id: 25, name: "Kefir Berries", cat: "dairy" },
+      { id: 26, name: "Alexandros Potatoes", cat: "produce" },
+      { id: 27, name: "Greek Natural Yogurt", cat: "dairy" },
+      { id: 28, name: "Macaroni", cat: "grains" },
+      { id: 29, name: "Butterscotch Nuts", cat: "pantry" },
+      { id: 30, name: "Cheese Tomato Pizza", cat: "pantry" },
+      { id: 31, name: "Galia Melon", cat: "produce" },
+      { id: 32, name: "Danish Mackerel Fillet", cat: "meat" },
+      { id: 33, name: "Double Chocolate Muffin", cat: "pantry" },
+      { id: 34, name: "Flash Bleach Spray", cat: "household" },
+      { id: 35, name: "Cupcake Cases", cat: "household" }
+    ];
+
+    // State Variables
+    let checkedItems = new Set();
+    let otherItems = []; // List of custom items added by user
+    let checkedOtherItems = new Set(); // Set of custom item names that are checked
+
+    // Cookie Utilities
+    function setCookie(name, value, days = 30) {
+      const d = new Date();
+      d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + d.toUTCString();
+      // Ensure path is root so it is accessible everywhere
+      document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/;SameSite=Lax";
+    }
+
+    function getCookie(name) {
+      const cname = name + "=";
+      const decodedCookie = decodeURIComponent(document.cookie);
+      const ca = decodedCookie.split(';');
+      for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+          c = c.substring(1);
+        }
+        if (c.indexOf(cname) == 0) {
+          return c.substring(cname.length, c.length);
+        }
+      }
+      return "";
+    }
+
+    // Load custom items from cookie
+    function loadOtherItemsFromCookie() {
+      const cookieVal = getCookie("lidl_shopping_other");
+      if (cookieVal) {
+        try {
+          otherItems = JSON.parse(cookieVal);
+        } catch(e) {
+          otherItems = [];
+        }
+      }
+    }
+
+    // Save custom items to cookie
+    function saveOtherItemsToCookie() {
+      setCookie("lidl_shopping_other", JSON.stringify(otherItems));
+    }
+
+    // Render list
+    function renderShoppingList() {
+      // Containers
+      const sections = {
+        dairy: document.getElementById("section-dairy"),
+        meat: document.getElementById("section-meat"),
+        produce: document.getElementById("section-produce"),
+        grains: document.getElementById("section-grains"),
+        pantry: document.getElementById("section-pantry"),
+        household: document.getElementById("section-household")
+      };
+
+      // Clear static sections
+      Object.keys(sections).forEach(k => sections[k].innerHTML = "");
+
+      // Populate static sections
+      lidlItems.forEach(item => {
+        const div = document.createElement("div");
+        const isChecked = checkedItems.has(item.id);
+        div.className = `shopping-item ${isChecked ? 'checked' : ''}`;
+        div.id = `shopping-item-${item.id}`;
+        
+        div.innerHTML = `
+          <div class="shopping-item-left">
+            <div class="checkbox-custom">
+              <i data-lucide="check"></i>
+            </div>
+            <span class="shopping-item-name">${item.name}</span>
+          </div>
+        `;
+
+        div.addEventListener("click", () => {
+          if (checkedItems.has(item.id)) {
+            checkedItems.delete(item.id);
+          } else {
+            checkedItems.add(item.id);
+          }
+          renderShoppingList();
+        });
+
+        if (sections[item.cat]) {
+          sections[item.cat].appendChild(div);
+        }
+      });
+
+      // Populate other section
+      const otherContainer = document.getElementById("section-other");
+      otherContainer.innerHTML = "";
+      
+      if (otherItems.length === 0) {
+        otherContainer.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding: 10px 0; grid-column: 1/-1;">No custom items added. Add one above!</p>`;
+      } else {
+        otherItems.forEach((name, idx) => {
+          const div = document.createElement("div");
+          const isChecked = checkedOtherItems.has(name);
+          div.className = `shopping-item ${isChecked ? 'checked' : ''}`;
+          div.id = `other-item-${idx}`;
+          
+          div.innerHTML = `
+            <div class="shopping-item-left">
+              <div class="checkbox-custom">
+                <i data-lucide="check"></i>
+              </div>
+              <span class="shopping-item-name">${name}</span>
+            </div>
+            <button class="delete-item-btn" title="Delete item" data-name="${name}">
+              <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+            </button>
+          `;
+
+          // Checkbox toggle
+          div.addEventListener("click", (e) => {
+            // Prevent triggering check when clicking delete button
+            if (e.target.closest('.delete-item-btn')) return;
+            
+            if (checkedOtherItems.has(name)) {
+              checkedOtherItems.delete(name);
+            } else {
+              checkedOtherItems.add(name);
+            }
+            renderShoppingList();
+          });
+
+          // Delete button click
+          const delBtn = div.querySelector('.delete-item-btn');
+          delBtn.addEventListener("click", () => {
+            otherItems = otherItems.filter(item => item !== name);
+            checkedOtherItems.delete(name);
+            saveOtherItemsToCookie();
+            renderShoppingList();
+          });
+
+          otherContainer.appendChild(div);
+        });
+      }
+
+      lucide.createIcons();
+    }
+
+    // Parse URL parameter state for shareable links
+    function loadStateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      
+      // Load checked items
+      const checkedParam = params.get("checked");
+      if (checkedParam) {
+        checkedParam.split(",").forEach(idStr => {
+          const id = parseInt(idStr, 10);
+          if (!isNaN(id)) checkedItems.add(id);
+        });
+      }
+
+      // Load custom items
+      const otherParam = params.get("other");
+      if (otherParam) {
+        otherItems = otherParam.split(",").map(decodeURIComponent);
+        saveOtherItemsToCookie();
+      }
+
+      // Load checked custom items
+      const checkedOtherParam = params.get("checkedOther");
+      if (checkedOtherParam) {
+        checkedOtherParam.split(",").forEach(name => {
+          checkedOtherItems.add(decodeURIComponent(name));
+        });
+      }
+    }
+
+    // Generate Shareable Link
+    function generateShareableLink() {
+      const params = new URLSearchParams();
+      
+      if (checkedItems.size > 0) {
+        params.set("checked", Array.from(checkedItems).join(","));
+      }
+      
+      if (otherItems.length > 0) {
+        params.set("other", otherItems.map(encodeURIComponent).join(","));
+      }
+
+      if (checkedOtherItems.size > 0) {
+        params.set("checkedOther", Array.from(checkedOtherItems).map(encodeURIComponent).join(","));
+      }
+
+      const queryStr = params.toString();
+      const shareUrl = window.location.origin + window.location.pathname + (queryStr ? "?" + queryStr : "");
+      
+      // Copy to clipboard
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast("Unique shareable link copied to clipboard!");
+      }).catch(err => {
+        showToast("Could not copy link automatically, copy from URL bar!");
+      });
+    }
+
+    // Show Toast Notification
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // Event Listeners Setup
+    function setupEventListeners() {
+      // Add custom item
+      const form = document.getElementById("addOtherForm");
+      const input = document.getElementById("otherItemInput");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (text && !otherItems.includes(text)) {
+          otherItems.push(text);
+          saveOtherItemsToCookie();
+          input.value = "";
+          renderShoppingList();
+        }
+      });
+
+      // Share list button
+      document.getElementById("shareListBtn").addEventListener("click", generateShareableLink);
+
+      // Reset list button
+      document.getElementById("resetListBtn").addEventListener("click", () => {
+        if (confirm("Are you sure you want to reset your checklist status and delete custom items?")) {
+          checkedItems.clear();
+          otherItems = [];
+          checkedOtherItems.clear();
+          saveOtherItemsToCookie();
+          
+          // Clear query params
+          window.history.pushState({}, document.title, window.location.pathname);
+          
+          renderShoppingList();
+          showToast("Shopping list reset!");
+        }
+      });
+    }
+
+    // Run
+    window.addEventListener("DOMContentLoaded", () => {
+      loadOtherItemsFromCookie();
+      loadStateFromUrl();
+      setupEventListeners();
+      renderShoppingList();
+    });
+  </script>
+</body>
+</html>
