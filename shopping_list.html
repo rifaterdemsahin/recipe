@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lidl Shopping List - Nefis Kitchen</title>
-  <meta name="description" content="Interactive Lidl shopping list with cookie-persisted custom items and shareable unique links.">
+  <title>Multi-Store Shopping List - Nefis Kitchen</title>
+  <meta name="description" content="Multi-supermarket shopping list for Saffron Walden (Lidl, Tesco, Co-op). Interactive checklists with cookie persistence and shareable state links.">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,12 +18,97 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    .store-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .store-tab-btn {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition-speed) ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+    }
+    
+    .store-tab-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .store-tab-btn.active {
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.15);
+    }
+    
+    .store-tab-btn.active.store-lidl { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); } /* Dark Blue to Lidl Blue */
+    .store-tab-btn.active.store-tesco { background: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%); } /* Dark Red to Tesco Red */
+    .store-tab-btn.active.store-coop { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); } /* Dark Green to Co-op Green */
+    
+    .store-tab-btn.active .store-tab-title,
+    .store-tab-btn.active .store-tab-desc {
+      color: #fff;
+    }
+    
+    .store-tab-title {
+      font-family: var(--font-title);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .store-tab-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+    
+    .store-header-banner {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    
+    .store-header-banner i {
+      flex-shrink: 0;
+      color: #ff6b6b;
+      margin-top: 3px;
+    }
+    
+    .store-header-banner-content h4 {
+      font-family: var(--font-title);
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    
+    .store-header-banner-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
     .shopping-section {
       margin-bottom: 24px;
     }
     .shopping-section-title {
       font-family: var(--font-title);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -135,8 +220,8 @@
   <section class="hero" style="padding: 40px 0 20px;">
     <div class="container">
       <div class="hero-tagline">My Weekly Groceries</div>
-      <h1><span>Lidl Shopping Checklist</span></h1>
-      <p class="hero-subtitle">Interactive list mapped to your £141.36 Lidl shopping receipt. Add custom items, save to cookie, and generate a unique link to share with family!</p>
+      <h1><span>Multi-Supermarket Shopping</span></h1>
+      <p class="hero-subtitle">Optimize where you buy. Lidl for weekly bulk, Tesco for daily pantry support, and Co-op for quick Sunday runs.</p>
       
       <div style="display: flex; justify-content: center; gap: 12px; margin-top: 15px;">
         <button class="share-link-btn" id="shareListBtn">
@@ -150,66 +235,55 @@
   </section>
 
   <!-- Main Content -->
-  <main class="container" style="max-width: 900px; margin-bottom: 60px;">
+  <main class="container" style="max-width: 950px; margin-bottom: 60px;">
     
+    <!-- Store Tabs Bar -->
+    <div class="store-tabs" id="storeTabs">
+      <!-- Lidl -->
+      <button class="store-tab-btn active store-lidl" data-store="lidl">
+        <span class="store-tab-title"><i data-lucide="shopping-cart"></i>Lidl</span>
+        <span class="store-tab-desc">Weekly cheap staples & bulk buying.</span>
+      </button>
+
+      <!-- Tesco -->
+      <button class="store-tab-btn store-tesco" data-store="tesco">
+        <span class="store-tab-title"><i data-lucide="store"></i>Tesco</span>
+        <span class="store-tab-desc">Daily support, pantry goods & family sizing.</span>
+      </button>
+
+      <!-- Co-op -->
+      <button class="store-tab-btn store-coop" data-store="coop">
+        <span class="store-tab-title"><i data-lucide="clock-3"></i>Co-op</span>
+        <span class="store-tab-desc">Daily missing runs & Sunday top-ups.</span>
+      </button>
+    </div>
+
+    <!-- Store Excellence Banner -->
+    <div class="store-header-banner" id="storeBanner">
+      <i data-lucide="info"></i>
+      <div class="store-header-banner-content">
+        <h4 id="storeBannerTitle">Lidl Weekly Cheap Shopping & Bulk</h4>
+        <p id="storeBannerDesc">Best for cheap weekly staples, fresh meats, and produce. Saves money on main bulk ingredients.</p>
+      </div>
+    </div>
+
     <div class="day-detail-panel" style="padding: 30px;">
       
-      <!-- Dairy Section -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title">🥛 Dairy & Eggs</h3>
-        <div class="shopping-list-items" id="section-dairy">
-          <!-- Populated by JS -->
-        </div>
+      <!-- Store Dynamic Section -->
+      <div id="storeListContainer">
+        <!-- Checkboxes populated by JS based on selected store -->
       </div>
 
-      <!-- Meat & Fish Section -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title">🥩 Meat & Fish</h3>
-        <div class="shopping-list-items" id="section-meat">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Fresh Produce Section -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title">🥬 Fresh Produce</h3>
-        <div class="shopping-list-items" id="section-produce">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Bakery & Grains -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title">🍞 Grains & Bakery</h3>
-        <div class="shopping-list-items" id="section-grains">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Pantry & Processed -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title">🥫 Pantry & Processed</h3>
-        <div class="shopping-list-items" id="section-pantry">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Household Section -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title">🧽 Household & Other</h3>
-        <div class="shopping-list-items" id="section-household">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- "Other" Cookie-persisted Section -->
-      <div class="shopping-section">
-        <h3 class="shopping-section-title" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.2);">📝 Other Custom Items (Cookie-persisted)</h3>
+      <!-- "Other" Section persisted via Cookies -->
+      <div class="shopping-section" style="margin-top: 30px;">
+        <h3 class="shopping-section-title" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.2);">
+          📝 Other Custom Items (<span id="otherStoreName">Lidl</span> Cookies)
+        </h3>
         
         <!-- Add other item form -->
         <form id="addOtherForm" class="feedback-form" style="margin-bottom: 20px; display: flex; flex-direction: row; gap: 10px;">
-          <input type="text" id="otherItemInput" class="feedback-input" placeholder="E.g. Detergent, Toilet paper, Garlic bread..." style="flex: 1;" required>
-          <button type="submit" class="feedback-submit-btn" style="align-self: auto; white-space: nowrap;">+ Add Item</button>
+          <input type="text" id="otherItemInput" class="feedback-input" placeholder="Add custom item..." style="flex: 1;" required>
+          <button type="submit" class="feedback-submit-btn" style="align-self: auto; white-space: nowrap;">+ Add</button>
         </form>
 
         <div class="shopping-list-items" id="section-other">
@@ -221,7 +295,7 @@
 
   </main>
 
-  <!-- Toast Toast -->
+  <!-- Toast Notification -->
   <div class="toast-notification" id="toast">
     <i data-lucide="check" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;"></i>
     <span id="toastMsg">Unique link copied to clipboard!</span>
@@ -234,57 +308,109 @@
   </footer>
 
   <script>
-    // Lidl Items Database
-    const lidlItems = [
-      { id: 0, name: "Whole Milk 4 pints (2x)", cat: "dairy" },
-      { id: 1, name: "12 FR Large Eggs", cat: "dairy" },
-      { id: 2, name: "Froz Cod Fish Fingers (3x)", cat: "meat" },
-      { id: 3, name: "Beef Kebabs BBQ", cat: "meat" },
-      { id: 4, name: "Roasted Hazelnuts", cat: "produce" },
-      { id: 5, name: "Chicken Thigh Fillet", cat: "meat" },
-      { id: 6, name: "Nagyu Meatballs", cat: "meat" },
-      { id: 7, name: "Minted Lamb Kebabs", cat: "meat" },
-      { id: 8, name: "Iceberg Lettuce (2x)", cat: "produce" },
-      { id: 9, name: "Corn Cobettes", cat: "produce" },
-      { id: 10, name: "Carrots", cat: "produce" },
-      { id: 11, name: "Cucumber (5x)", cat: "produce" },
-      { id: 12, name: "Cherry Tomatoes", cat: "produce" },
-      { id: 13, name: "Baby Plum Tomatoes", cat: "produce" },
-      { id: 14, name: "White Grapes", cat: "produce" },
-      { id: 15, name: "Burger Buns Natural", cat: "grains" },
-      { id: 16, name: "Italian Linguine", cat: "grains" },
-      { id: 17, name: "Chestnut Mushrooms", cat: "produce" },
-      { id: 18, name: "Stir Fry Bowl (2x)", cat: "produce" },
-      { id: 19, name: "Activia Mixed Fruits", char: "pantry", cat: "pantry" },
-      { id: 20, name: "Activia 0% Berry", cat: "pantry" },
-      { id: 21, name: "Massaman Slices", cat: "pantry" },
-      { id: 22, name: "Loose Mango", cat: "produce" },
-      { id: 23, name: "Apple Juice", cat: "pantry" },
-      { id: 24, name: "Chocolate Biscuits", cat: "pantry" },
-      { id: 25, name: "Kefir Berries", cat: "dairy" },
-      { id: 26, name: "Alexandros Potatoes", cat: "produce" },
-      { id: 27, name: "Greek Natural Yogurt", cat: "dairy" },
-      { id: 28, name: "Macaroni", cat: "grains" },
-      { id: 29, name: "Butterscotch Nuts", cat: "pantry" },
-      { id: 30, name: "Cheese Tomato Pizza", cat: "pantry" },
-      { id: 31, name: "Galia Melon", cat: "produce" },
-      { id: 32, name: "Danish Mackerel Fillet", cat: "meat" },
-      { id: 33, name: "Double Chocolate Muffin", cat: "pantry" },
-      { id: 34, name: "Flash Bleach Spray", cat: "household" },
-      { id: 35, name: "Cupcake Cases", cat: "household" }
-    ];
+    // Multi-store shopping database
+    const storeDatabases = {
+      lidl: {
+        bannerTitle: "Lidl - Weekly Cheap & Bulk Essentials",
+        bannerDesc: "Lidl excels at budget friendly staples, fresh meats, and fresh produce. Shop here once a week to save on bulk items.",
+        categories: {
+          "🥩 Fresh Meats & Proteins": [
+            "Whole Milk 4 pints (2x)",
+            "12 FR Large Eggs",
+            "Froz Cod Fish Fingers (3x)",
+            "Beef Kebabs BBQ",
+            "Chicken Thigh Fillet",
+            "Nagyu Meatballs",
+            "Minted Lamb Kebabs",
+            "Danish Mackerel Fillet"
+          ],
+          "🥬 Fresh Veg & Fruits": [
+            "Alexandros Potatoes",
+            "Carrots",
+            "Cucumber (5x)",
+            "Cherry Tomatoes",
+            "Baby Plum Tomatoes",
+            "Iceberg Lettuce (2x)",
+            "White Grapes",
+            "Galia Melon",
+            "Loose Mango",
+            "Chestnut Mushrooms",
+            "Stir Fry Bowl (2x)"
+          ]
+        }
+      },
+      tesco: {
+        bannerTitle: "Tesco - Daily Support & Pantry Sizing",
+        bannerDesc: "Tesco excels at mid-week pantry top-ups, large-pack dried staples, specialty sauces, and branded items.",
+        categories: {
+          "🥫 Pantry Staples & Dried Grains": [
+            "Italian Linguine (Family pack)",
+            "Macaroni Pasta",
+            "Rice (Basmati/Baldo)"
+          ],
+          "🍯 Condiments & Dairy Snacks": [
+            "Heinz Burger Sauce",
+            "Massaman Curry Paste",
+            "Apple Juice Cartons",
+            "Activia Berry & Fruit Yogurts",
+            "Greek Natural Yogurt (1kg tub)"
+          ],
+          "🍪 Sweets & Baking Treats": [
+            "Roasted Hazelnuts (Bulk pack)",
+            "Butterscotch Nuts",
+            "Double Chocolate Muffins",
+            "Chocolate Biscuits",
+            "Cheese Tomato Pizza (Frozen)"
+          ]
+        }
+      },
+      coop: {
+        bannerTitle: "Co-op - Daily Missing Items & Sunday Support",
+        bannerDesc: "Co-op is expensive but excels at emergency top-ups of milk/bread, daily essentials, and Sunday shopping when larger stores close early.",
+        categories: {
+          "🥛 Emergency Daily Needs": [
+            "Fresh Whole Milk (Top-up)",
+            "Fresh Bread / Burger Buns",
+            "Sunday Emergency Eggs",
+            "Fresh Salad Greens / Lettuce"
+          ],
+          "🧽 Quick Household Cleaners": [
+            "Flash Bleach Spray",
+            "Cupcake Cases (Baking run)"
+          ]
+        }
+      }
+    };
 
     // State Variables
-    let checkedItems = new Set();
-    let otherItems = []; // List of custom items added by user
-    let checkedOtherItems = new Set(); // Set of custom item names that are checked
+    let activeStore = "lidl";
+    
+    // Checked states mapped by store: { lidl: Set(), tesco: Set(), coop: Set() }
+    const checkedStates = {
+      lidl: new Set(),
+      tesco: new Set(),
+      coop: new Set()
+    };
+
+    // Cookie-persisted custom items by store: { lidl: [], tesco: [], coop: [] }
+    const otherItemsByStore = {
+      lidl: [],
+      tesco: [],
+      coop: []
+    };
+
+    // Checked status for custom items: { lidl: Set(), tesco: Set(), coop: Set() }
+    const checkedOtherByStore = {
+      lidl: new Set(),
+      tesco: new Set(),
+      coop: new Set()
+    };
 
     // Cookie Utilities
     function setCookie(name, value, days = 30) {
       const d = new Date();
       d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
       const expires = "expires=" + d.toUTCString();
-      // Ensure path is root so it is accessible everywhere
       document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/;SameSite=Lax";
     }
 
@@ -304,80 +430,98 @@
       return "";
     }
 
-    // Load custom items from cookie
-    function loadOtherItemsFromCookie() {
-      const cookieVal = getCookie("lidl_shopping_other");
-      if (cookieVal) {
-        try {
-          otherItems = JSON.parse(cookieVal);
-        } catch(e) {
-          otherItems = [];
-        }
-      }
-    }
-
-    // Save custom items to cookie
-    function saveOtherItemsToCookie() {
-      setCookie("lidl_shopping_other", JSON.stringify(otherItems));
-    }
-
-    // Render list
-    function renderShoppingList() {
-      // Containers
-      const sections = {
-        dairy: document.getElementById("section-dairy"),
-        meat: document.getElementById("section-meat"),
-        produce: document.getElementById("section-produce"),
-        grains: document.getElementById("section-grains"),
-        pantry: document.getElementById("section-pantry"),
-        household: document.getElementById("section-household")
-      };
-
-      // Clear static sections
-      Object.keys(sections).forEach(k => sections[k].innerHTML = "");
-
-      // Populate static sections
-      lidlItems.forEach(item => {
-        const div = document.createElement("div");
-        const isChecked = checkedItems.has(item.id);
-        div.className = `shopping-item ${isChecked ? 'checked' : ''}`;
-        div.id = `shopping-item-${item.id}`;
-        
-        div.innerHTML = `
-          <div class="shopping-item-left">
-            <div class="checkbox-custom">
-              <i data-lucide="check"></i>
-            </div>
-            <span class="shopping-item-name">${item.name}</span>
-          </div>
-        `;
-
-        div.addEventListener("click", () => {
-          if (checkedItems.has(item.id)) {
-            checkedItems.delete(item.id);
-          } else {
-            checkedItems.add(item.id);
+    // Load custom items from cookies for all stores
+    function loadCookies() {
+      ["lidl", "tesco", "coop"].forEach(store => {
+        const val = getCookie(`other_items_${store}`);
+        if (val) {
+          try {
+            otherItemsByStore[store] = JSON.parse(val);
+          } catch(e) {
+            otherItemsByStore[store] = [];
           }
-          renderShoppingList();
-        });
+        }
+      });
+    }
 
-        if (sections[item.cat]) {
-          sections[item.cat].appendChild(div);
+    // Save custom items to cookies for current store
+    function saveCookiesCurrentStore() {
+      setCookie(`other_items_${activeStore}`, JSON.stringify(otherItemsByStore[activeStore]));
+    }
+
+    // Render Store view
+    function renderStoreList() {
+      // 1. Update active tab UI
+      document.querySelectorAll(".store-tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.getAttribute("data-store") === activeStore) {
+          btn.classList.add("active");
         }
       });
 
-      // Populate other section
+      // 2. Update store excellence banner
+      const storeData = storeDatabases[activeStore];
+      document.getElementById("storeBannerTitle").textContent = storeData.bannerTitle;
+      document.getElementById("storeBannerDesc").textContent = storeData.bannerDesc;
+      document.getElementById("otherStoreName").textContent = activeStore.charAt(0).toUpperCase() + activeStore.slice(1);
+
+      // 3. Render core list
+      const container = document.getElementById("storeListContainer");
+      container.innerHTML = "";
+
+      Object.keys(storeData.categories).forEach(catName => {
+        const sec = document.createElement("div");
+        sec.className = "shopping-section";
+        
+        sec.innerHTML = `
+          <h3 class="shopping-section-title">${catName}</h3>
+          <div class="shopping-list-items"></div>
+        `;
+        
+        const listItemsContainer = sec.querySelector(".shopping-list-items");
+        
+        storeData.categories[catName].forEach((itemName, itemIdx) => {
+          const div = document.createElement("div");
+          const uniqueItemId = `${activeStore}-${catName.replace(/\s+/g, '')}-${itemIdx}`;
+          const isChecked = checkedStates[activeStore].has(itemName);
+          
+          div.className = `shopping-item ${isChecked ? 'checked' : ''}`;
+          div.innerHTML = `
+            <div class="shopping-item-left">
+              <div class="checkbox-custom">
+                <i data-lucide="check"></i>
+              </div>
+              <span class="shopping-item-name">${itemName}</span>
+            </div>
+          `;
+          
+          div.addEventListener("click", () => {
+            if (checkedStates[activeStore].has(itemName)) {
+              checkedStates[activeStore].delete(itemName);
+            } else {
+              checkedStates[activeStore].add(itemName);
+            }
+            renderStoreList();
+          });
+          
+          listItemsContainer.appendChild(div);
+        });
+
+        container.appendChild(sec);
+      });
+
+      // 4. Render 'other' custom cookie items
       const otherContainer = document.getElementById("section-other");
       otherContainer.innerHTML = "";
-      
-      if (otherItems.length === 0) {
-        otherContainer.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding: 10px 0; grid-column: 1/-1;">No custom items added. Add one above!</p>`;
+
+      const currentOthers = otherItemsByStore[activeStore];
+      if (currentOthers.length === 0) {
+        otherContainer.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding: 10px 0; grid-column: 1/-1;">No custom items added for ${activeStore.toUpperCase()}. Add one above!</p>`;
       } else {
-        otherItems.forEach((name, idx) => {
+        currentOthers.forEach((name, idx) => {
           const div = document.createElement("div");
-          const isChecked = checkedOtherItems.has(name);
+          const isChecked = checkedOtherByStore[activeStore].has(name);
           div.className = `shopping-item ${isChecked ? 'checked' : ''}`;
-          div.id = `other-item-${idx}`;
           
           div.innerHTML = `
             <div class="shopping-item-left">
@@ -391,26 +535,22 @@
             </button>
           `;
 
-          // Checkbox toggle
           div.addEventListener("click", (e) => {
-            // Prevent triggering check when clicking delete button
             if (e.target.closest('.delete-item-btn')) return;
-            
-            if (checkedOtherItems.has(name)) {
-              checkedOtherItems.delete(name);
+            if (checkedOtherByStore[activeStore].has(name)) {
+              checkedOtherByStore[activeStore].delete(name);
             } else {
-              checkedOtherItems.add(name);
+              checkedOtherByStore[activeStore].add(name);
             }
-            renderShoppingList();
+            renderStoreList();
           });
 
-          // Delete button click
           const delBtn = div.querySelector('.delete-item-btn');
           delBtn.addEventListener("click", () => {
-            otherItems = otherItems.filter(item => item !== name);
-            checkedOtherItems.delete(name);
-            saveOtherItemsToCookie();
-            renderShoppingList();
+            otherItemsByStore[activeStore] = otherItemsByStore[activeStore].filter(item => item !== name);
+            checkedOtherByStore[activeStore].delete(name);
+            saveCookiesCurrentStore();
+            renderStoreList();
           });
 
           otherContainer.appendChild(div);
@@ -420,63 +560,76 @@
       lucide.createIcons();
     }
 
-    // Parse URL parameter state for shareable links
+    // Load state parameters from URL for unique shareable links
     function loadStateFromUrl() {
       const params = new URLSearchParams(window.location.search);
       
-      // Load checked items
-      const checkedParam = params.get("checked");
-      if (checkedParam) {
-        checkedParam.split(",").forEach(idStr => {
-          const id = parseInt(idStr, 10);
-          if (!isNaN(id)) checkedItems.add(id);
-        });
+      // Load active store tab
+      const storeParam = params.get("store");
+      if (storeParam && storeDatabases[storeParam]) {
+        activeStore = storeParam;
       }
 
-      // Load custom items
-      const otherParam = params.get("other");
-      if (otherParam) {
-        otherItems = otherParam.split(",").map(decodeURIComponent);
-        saveOtherItemsToCookie();
-      }
+      // Load checked states for all stores
+      ["lidl", "tesco", "coop"].forEach(store => {
+        const checkedParam = params.get(`checked_${store}`);
+        if (checkedParam) {
+          checkedParam.split(",").forEach(item => {
+            checkedStates[store].add(decodeURIComponent(item));
+          });
+        }
+        
+        // Load custom items
+        const otherParam = params.get(`other_${store}`);
+        if (otherParam) {
+          otherItemsByStore[store] = otherParam.split(",").map(decodeURIComponent);
+        }
 
-      // Load checked custom items
-      const checkedOtherParam = params.get("checkedOther");
-      if (checkedOtherParam) {
-        checkedOtherParam.split(",").forEach(name => {
-          checkedOtherItems.add(decodeURIComponent(name));
-        });
-      }
-    }
+        // Load custom checked items
+        const checkedOtherParam = params.get(`checkedOther_${store}`);
+        if (checkedOtherParam) {
+          checkedOtherParam.split(",").forEach(item => {
+            checkedOtherByStore[store].add(decodeURIComponent(item));
+          });
+        }
+      });
 
-    // Generate Shareable Link
-    function generateShareableLink() {
-      const params = new URLSearchParams();
-      
-      if (checkedItems.size > 0) {
-        params.set("checked", Array.from(checkedItems).join(","));
-      }
-      
-      if (otherItems.length > 0) {
-        params.set("other", otherItems.map(encodeURIComponent).join(","));
-      }
-
-      if (checkedOtherItems.size > 0) {
-        params.set("checkedOther", Array.from(checkedOtherItems).map(encodeURIComponent).join(","));
-      }
-
-      const queryStr = params.toString();
-      const shareUrl = window.location.origin + window.location.pathname + (queryStr ? "?" + queryStr : "");
-      
-      // Copy to clipboard
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast("Unique shareable link copied to clipboard!");
-      }).catch(err => {
-        showToast("Could not copy link automatically, copy from URL bar!");
+      // Save cookie state since it might have loaded from unique URL
+      ["lidl", "tesco", "coop"].forEach(store => {
+        setCookie(`other_items_${store}`, JSON.stringify(otherItemsByStore[store]));
       });
     }
 
-    // Show Toast Notification
+    // Generate Unique Shareable URL
+    function generateShareableLink() {
+      const params = new URLSearchParams();
+      params.set("store", activeStore);
+
+      ["lidl", "tesco", "coop"].forEach(store => {
+        if (checkedStates[store].size > 0) {
+          params.set(`checked_${store}`, Array.from(checkedStates[store]).map(encodeURIComponent).join(","));
+        }
+        
+        if (otherItemsByStore[store].length > 0) {
+          params.set(`other_${store}`, otherItemsByStore[store].map(encodeURIComponent).join(","));
+        }
+
+        if (checkedOtherByStore[store].size > 0) {
+          params.set(`checkedOther_${store}`, Array.from(checkedOtherByStore[store]).map(encodeURIComponent).join(","));
+        }
+      });
+
+      const queryStr = params.toString();
+      const shareUrl = window.location.origin + window.location.pathname + (queryStr ? "?" + queryStr : "");
+
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast(`Unique Link for ${activeStore.toUpperCase()} list copied!`);
+      }).catch(err => {
+        showToast("Error copying link, copy from URL bar!");
+      });
+    }
+
+    // Show Toast
     function showToast(msg) {
       const toast = document.getElementById("toast");
       document.getElementById("toastMsg").textContent = msg;
@@ -486,48 +639,55 @@
       }, 3000);
     }
 
-    // Event Listeners Setup
+    // Event listeners
     function setupEventListeners() {
-      // Add custom item
+      // Store tab buttons
+      document.querySelectorAll(".store-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStore = btn.getAttribute("data-store");
+          renderStoreList();
+        });
+      });
+
+      // Add other custom item
       const form = document.getElementById("addOtherForm");
       const input = document.getElementById("otherItemInput");
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const text = input.value.trim();
-        if (text && !otherItems.includes(text)) {
-          otherItems.push(text);
-          saveOtherItemsToCookie();
+        if (text && !otherItemsByStore[activeStore].includes(text)) {
+          otherItemsByStore[activeStore].push(text);
+          saveCookiesCurrentStore();
           input.value = "";
-          renderShoppingList();
+          renderStoreList();
         }
       });
 
-      // Share list button
-      document.getElementById("shareListBtn").addEventListener("click", generateShareableLink);
-
-      // Reset list button
+      // Reset list
       document.getElementById("resetListBtn").addEventListener("click", () => {
-        if (confirm("Are you sure you want to reset your checklist status and delete custom items?")) {
-          checkedItems.clear();
-          otherItems = [];
-          checkedOtherItems.clear();
-          saveOtherItemsToCookie();
+        if (confirm(`Reset all selected items and custom cookies for all stores?`)) {
+          ["lidl", "tesco", "coop"].forEach(store => {
+            checkedStates[store].clear();
+            otherItemsByStore[store] = [];
+            checkedOtherByStore[store].clear();
+            setCookie(`other_items_${store}`, JSON.stringify([]));
+          });
           
-          // Clear query params
           window.history.pushState({}, document.title, window.location.pathname);
-          
-          renderShoppingList();
-          showToast("Shopping list reset!");
+          renderStoreList();
+          showToast("All store shopping lists reset!");
         }
       });
+
+      document.getElementById("shareListBtn").addEventListener("click", generateShareableLink);
     }
 
-    // Run
+    // Start
     window.addEventListener("DOMContentLoaded", () => {
-      loadOtherItemsFromCookie();
+      loadCookies();
       loadStateFromUrl();
       setupEventListeners();
-      renderShoppingList();
+      renderStoreList();
     });
   </script>
 </body>
