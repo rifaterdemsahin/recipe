@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Calorie Counter - Nefis Kitchen</title>
+  <meta name="description" content="Track daily calorie and macronutrient intake for the family using Lidl shopping groceries. Custom profile targets for kids and adults.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Food Database -->
+  <script src="food_database.js"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .profile-select-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .profile-btn {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-glow);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all var(--transition-speed) ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .profile-btn.active {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+    }
+    
+    .circle-progress-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.15);
+      border-radius: 20px;
+      border: 1px solid var(--border-glow);
+      margin-bottom: 24px;
+    }
+    
+    .calorie-glowing-number {
+      font-family: var(--font-title);
+      font-size: 48px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    
+    .calorie-limit-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+    }
+    
+    /* ProgressBar linear */
+    .progress-bar-wrapper {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width var(--transition-speed) ease;
+    }
+    
+    .progress-bar-fill.warning {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+    
+    .progress-bar-fill.danger {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+    }
+    
+    /* Macro display */
+    .macro-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    
+    .macro-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    
+    .macro-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    
+    .macro-value {
+      font-weight: 600;
+      color: #fff;
+    }
+    
+    .macro-bar-fill {
+      height: 6px;
+      border-radius: 3px;
+      width: 0%;
+      transition: width var(--transition-speed) ease;
+    }
+    
+    .macro-bar-fill.protein { background: #38bdf8; }
+    .macro-bar-fill.carbs { background: #fbbf24; }
+    .macro-bar-fill.fat { background: #f43f5e; }
+    
+    /* Log List */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    
+    .log-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+    
+    .log-item:hover {
+      background: rgba(255,255,255,0.04);
+    }
+    
+    .log-item-details {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .log-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+    
+    .log-item-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    
+    .log-item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .log-item-calories {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 16px;
+      color: #ff6b6b;
+    }
+    
+    /* Form inputs */
+    .selector-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+    }
+    
+    .quick-serving-shelf {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    
+    .quick-serving-btn {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-glow);
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: var(--text-main);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .quick-serving-btn:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    @media (max-width: 800px) {
+      .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="shopping_list.html" class="nav-link">Shopping List</a></li>
+        <li><a href="recipes/weekly_menu.md" target="_blank" class="nav-link">Raw Plan (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="hero-tagline">Family Wellness Tracker</div>
+      <h1><span>Calorie & Macro Counter</span></h1>
+      <p class="hero-subtitle">Log daily foods purchased from Lidl. Select family profiles to load custom daily calorie limits for adults and kids.</p>
+    </div>
+  </section>
+
+  <!-- Main Grid Tracker -->
+  <main class="container">
+    
+    <!-- Profile Selection Bar -->
+    <div class="profile-select-bar" id="profileSelector">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="tracker-grid">
+      
+      <!-- Column 1: Daily Summary & Progress -->
+      <section class="day-detail-panel" style="padding: 24px;">
+        <h2 style="font-family:var(--font-title); font-size:20px; font-weight:700; margin-bottom: 20px; display:flex; align-items:center; gap:8px;">
+          <i data-lucide="activity" style="color:#ff6b6b;"></i>Today's Nutrition Summary
+        </h2>
+
+        <!-- Circular Calorie Progress Summary -->
+        <div class="circle-progress-container">
+          <div class="calorie-glowing-number" id="caloriesTotal">0</div>
+          <div class="calorie-limit-text">of <span id="caloriesTargetText">2000</span> kcal target</div>
+          
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar-fill" id="calorieProgressFill"></div>
+          </div>
+          <span style="font-size:12px; color:var(--text-muted);" id="caloriePercentage">0% Consumed</span>
+        </div>
+
+        <!-- Macro Stats group -->
+        <div class="macro-bar-group">
+          <!-- Protein -->
+          <div>
+            <div class="macro-row">
+              <span class="macro-label"><i data-lucide="beef" style="width:12px;height:12px;color:#38bdf8;"></i>Protein</span>
+              <span class="macro-value"><span id="proteinTotal">0</span>g / <span id="proteinTarget">120</span>g</span>
+            </div>
+            <div class="progress-bar-wrapper" style="height: 6px; margin-top: 4px; margin-bottom: 0;">
+              <div class="macro-bar-fill protein" id="proteinFill"></div>
+            </div>
+          </div>
+
+          <!-- Carbs -->
+          <div>
+            <div class="macro-row">
+              <span class="macro-label"><i data-lucide="wheat" style="width:12px;height:12px;color:#fbbf24;"></i>Carbohydrates</span>
+              <span class="macro-value"><span id="carbsTotal">0</span>g / <span id="carbsTarget">250</span>g</span>
+            </div>
+            <div class="progress-bar-wrapper" style="height: 6px; margin-top: 4px; margin-bottom: 0;">
+              <div class="macro-bar-fill carbs" id="carbsFill"></div>
+            </div>
+          </div>
+
+          <!-- Fats -->
+          <div>
+            <div class="macro-row">
+              <span class="macro-label"><i data-lucide="droplet" style="width:12px;height:12px;color:#f43f5e;"></i>Fats</span>
+              <span class="macro-value"><span id="fatsTotal">0</span>g / <span id="fatsTarget">70</span>g</span>
+            </div>
+            <div class="progress-bar-wrapper" style="height: 6px; margin-top: 4px; margin-bottom: 0;">
+              <div class="macro-bar-fill fat" id="fatsFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log List -->
+        <h3 style="font-family:var(--font-title); font-size:16px; margin-top: 30px; margin-bottom: 12px; display:flex; align-items:center; gap:8px;">
+          <i data-lucide="scroll" style="color:#ff8e53;"></i>Food Log History
+        </h3>
+        <div class="log-list" id="logList">
+          <!-- Logged items populated by JS -->
+        </div>
+
+      </section>
+
+      <!-- Column 2: Log Foods Selector -->
+      <section class="day-detail-panel" style="padding: 24px; justify-content: flex-start;">
+        <h2 style="font-family:var(--font-title); font-size:20px; font-weight:700; margin-bottom: 20px; display:flex; align-items:center; gap:8px;">
+          <i data-lucide="plus-circle" style="color:#ff6b6b;"></i>Log Lidl Foods
+        </h2>
+
+        <!-- Searchable selection -->
+        <div class="feedback-form" style="gap:16px; margin-bottom: 0;">
+          <div>
+            <label class="selector-label" for="foodSearchSelector">Select Lidl Food Item</label>
+            <select id="foodSearchSelector" class="feedback-input" style="width: 100%; border-radius: 12px; background: #131520;">
+              <!-- Loaded from database -->
+            </select>
+          </div>
+
+          <div>
+            <label class="selector-label" for="portionInput">Portion / Quantity (in grams or units)</label>
+            <div style="display:flex; gap:10px;">
+              <input type="number" id="portionInput" class="feedback-input" style="flex:1;" value="100" min="1">
+              <span id="unitDisplay" style="display:flex; align-items:center; font-size: 14px; color: var(--text-muted); background: rgba(255,255,255,0.02); border:1px solid var(--border-glow); padding: 0 16px; border-radius: 12px;">g</span>
+            </div>
+            
+            <!-- Quick portion recommendations -->
+            <div class="quick-serving-shelf">
+              <button type="button" class="quick-serving-btn" id="btnHalfServing">1/2 Serving</button>
+              <button type="button" class="quick-serving-btn" id="btnFullServing">1 Serving</button>
+              <button type="button" class="quick-serving-btn" id="btnDoubleServing">2 Servings</button>
+            </div>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.01); border: 1px dashed var(--border-glow); border-radius: 14px; padding: 14px; margin-top: 10px;">
+            <div style="font-size: 12px; text-transform: uppercase; color:var(--text-muted); margin-bottom: 6px;">Nutrition Preview (per portion):</div>
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span>Calories: <strong id="previewKcal" style="color:#ff6b6b;">0 kcal</strong></span>
+              <span>Protein: <strong id="previewProtein" style="color:#38bdf8;">0g</strong></span>
+              <span>Carbs: <strong id="previewCarbs" style="color:#fbbf24;">0g</strong></span>
+              <span>Fat: <strong id="previewFat" style="color:#f43f5e;">0g</strong></span>
+            </div>
+          </div>
+
+          <button type="button" class="feedback-submit-btn" id="btnAddFoodToLog" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; padding: 14px 20px;">
+            <i data-lucide="plus-circle" style="width:18px;height:18px;"></i>Log Portion
+          </button>
+        </div>
+
+        <!-- Quick Log Meals from Planner -->
+        <h3 style="font-family:var(--font-title); font-size:16px; margin-top: 30px; margin-bottom: 12px; display:flex; align-items:center; gap:8px;">
+          <i data-lucide="zap" style="color:#fbbf24;"></i>Quick Meal Logger
+        </h3>
+        <div style="display:grid; grid-template-columns: 1fr; gap:10px;">
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glow); border-radius: 14px; padding: 12px 16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#fff;">Monday Dinner (Linguine & Meatballs)</div>
+              <div style="font-size:11px; color:var(--text-muted);">Approx. 520 kcal per serving</div>
+            </div>
+            <button class="quick-serving-btn" onclick="quickLogMeal('Linguine & Meatballs', 520, 22, 65, 14)" style="border-color:#ff6b6b; color:#ff6b6b;">Log</button>
+          </div>
+          
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glow); border-radius: 14px; padding: 12px 16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#fff;">Tuesday Dinner (Crispy Chicken Thighs)</div>
+              <div style="font-size:11px; color:var(--text-muted);">Approx. 460 kcal per serving</div>
+            </div>
+            <button class="quick-serving-btn" onclick="quickLogMeal('Crispy Chicken Thighs', 460, 24, 38, 18)" style="border-color:#ff6b6b; color:#ff6b6b;">Log</button>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glow); border-radius: 14px; padding: 12px 16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#fff;">Wednesday Dinner (Danish Mackerel)</div>
+              <div style="font-size:11px; color:var(--text-muted);">Approx. 490 kcal per serving</div>
+            </div>
+            <button class="quick-serving-btn" onclick="quickLogMeal('Danish Mackerel & Carrots', 490, 20, 25, 27)" style="border-color:#ff6b6b; color:#ff6b6b;">Log</button>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI. Location: CB11BB, Saffron Walden.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Family Profile Targets
+    const familyProfiles = [
+      { id: "dad", name: "Dad (Adult)", targetKcal: 2200, targetP: 130, targetC: 280, targetF: 75, icon: "user" },
+      { id: "mom", name: "Mom (Adult)", targetKcal: 1800, targetP: 110, targetC: 220, targetF: 65, icon: "user-check" },
+      { id: "kid10", name: "Kid (10yo)", targetKcal: 1600, targetP: 80, targetC: 210, targetF: 50, icon: "smile" },
+      { id: "kid4", name: "Kid (4yo)", targetKcal: 1200, targetP: 60, targetC: 150, targetF: 40, icon: "baby" }
+    ];
+
+    // State
+    let activeProfileId = "dad";
+    let loggedFoods = [];
+
+    // DOM Elements
+    const profileSelector = document.getElementById("profileSelector");
+    const foodSearchSelector = document.getElementById("foodSearchSelector");
+    const portionInput = document.getElementById("portionInput");
+    const unitDisplay = document.getElementById("unitDisplay");
+    
+    // Preview fields
+    const previewKcal = document.getElementById("previewKcal");
+    const previewProtein = document.getElementById("previewProtein");
+    const previewCarbs = document.getElementById("previewCarbs");
+    const previewFat = document.getElementById("previewFat");
+    
+    // Totals fields
+    const caloriesTotal = document.getElementById("caloriesTotal");
+    const caloriesTargetText = document.getElementById("caloriesTargetText");
+    const caloriePercentage = document.getElementById("caloriePercentage");
+    const calorieProgressFill = document.getElementById("calorieProgressFill");
+    
+    const proteinTotal = document.getElementById("proteinTotal");
+    const proteinTarget = document.getElementById("proteinTarget");
+    const proteinFill = document.getElementById("proteinFill");
+
+    const carbsTotal = document.getElementById("carbsTotal");
+    const carbsTarget = document.getElementById("carbsTarget");
+    const carbsFill = document.getElementById("carbsFill");
+
+    const fatsTotal = document.getElementById("fatsTotal");
+    const fatsTarget = document.getElementById("fatsTarget");
+    const fatsFill = document.getElementById("fatsFill");
+
+    const logList = document.getElementById("logList");
+
+    // Initialize Tracker
+    function initTracker() {
+      // Load saved state
+      const savedProfile = localStorage.getItem("calorie_tracker_profile");
+      if (savedProfile) activeProfileId = savedProfile;
+
+      const savedLog = localStorage.getItem("calorie_tracker_log");
+      if (savedLog) {
+        try {
+          loggedFoods = JSON.parse(savedLog);
+        } catch(e) {
+          loggedFoods = [];
+        }
+      }
+
+      renderProfileSelector();
+      populateFoodSelector();
+      updatePreview();
+      updateDashboard();
+      
+      // Events
+      foodSearchSelector.addEventListener("change", () => {
+        const food = getSelectedFood();
+        if (food) {
+          portionInput.value = food.servingSize;
+          unitDisplay.textContent = food.unit === "unit" ? "units" : "g";
+        }
+        updatePreview();
+      });
+
+      portionInput.addEventListener("input", updatePreview);
+      
+      document.getElementById("btnHalfServing").addEventListener("click", () => setPortionMultiplier(0.5));
+      document.getElementById("btnFullServing").addEventListener("click", () => setPortionMultiplier(1.0));
+      document.getElementById("btnDoubleServing").addEventListener("click", () => setPortionMultiplier(2.0));
+      
+      document.getElementById("btnAddFoodToLog").addEventListener("click", logSelectedFood);
+      
+      lucide.createIcons();
+    }
+
+    // Set portion value based on multipliers
+    function setPortionMultiplier(mult) {
+      const food = getSelectedFood();
+      if (food) {
+        portionInput.value = Math.round(food.servingSize * mult);
+        updatePreview();
+      }
+    }
+
+    // Render Profiles selection
+    function renderProfileSelector() {
+      profileSelector.innerHTML = "";
+      familyProfiles.forEach(prof => {
+        const btn = document.createElement("button");
+        btn.className = `profile-btn ${prof.id === activeProfileId ? 'active' : ''}`;
+        btn.innerHTML = `
+          <i data-lucide="${prof.icon}" style="width:14px;height:14px;"></i>
+          <span>${prof.name}</span>
+        `;
+        btn.addEventListener("click", () => {
+          activeProfileId = prof.id;
+          localStorage.setItem("calorie_tracker_profile", activeProfileId);
+          renderProfileSelector();
+          updateDashboard();
+          lucide.createIcons();
+        });
+        profileSelector.appendChild(btn);
+      });
+    }
+
+    // Populate Food Selector dropdown
+    function populateFoodSelector() {
+      foodSearchSelector.innerHTML = "";
+      foodDatabase.forEach(food => {
+        const opt = document.createElement("option");
+        opt.value = food.id;
+        opt.textContent = `${food.emoji} ${food.name} (${food.category})`;
+        foodSearchSelector.appendChild(opt);
+      });
+      // Set initial portion input value for first item
+      if (foodDatabase.length > 0) {
+        portionInput.value = foodDatabase[0].servingSize;
+        unitDisplay.textContent = foodDatabase[0].unit === "unit" ? "units" : "g";
+      }
+    }
+
+    // Get current food selection object
+    function getSelectedFood() {
+      const id = parseInt(foodSearchSelector.value, 10);
+      return foodDatabase.find(f => f.id === id);
+    }
+
+    // Preview Portion calculation
+    function updatePreview() {
+      const food = getSelectedFood();
+      if (!food) return;
+      
+      const qty = parseFloat(portionInput.value) || 0;
+      let multiplier = qty / 100;
+      if (food.unit === "unit") {
+        multiplier = qty; // multiplier is simply raw units
+      }
+
+      const kcal = Math.round(food.calories * multiplier);
+      const prot = (food.protein * multiplier).toFixed(1);
+      const carb = (food.carbs * multiplier).toFixed(1);
+      const fat = (food.fat * multiplier).toFixed(1);
+
+      previewKcal.textContent = `${kcal} kcal`;
+      previewProtein.textContent = `${prot}g`;
+      previewCarbs.textContent = `${carb}g`;
+      previewFat.textContent = `${fat}g`;
+    }
+
+    // Log selection
+    function logSelectedFood() {
+      const food = getSelectedFood();
+      if (!food) return;
+
+      const qty = parseFloat(portionInput.value) || 0;
+      if (qty <= 0) return;
+
+      let multiplier = qty / 100;
+      if (food.unit === "unit") {
+        multiplier = qty;
+      }
+
+      const logEntry = {
+        uniqueId: Date.now() + Math.random().toString(36).substr(2, 5),
+        name: food.name,
+        qty: qty,
+        unit: food.unit === "unit" ? (qty > 1 ? "units" : "unit") : "g",
+        calories: Math.round(food.calories * multiplier),
+        protein: parseFloat((food.protein * multiplier).toFixed(1)),
+        carbs: parseFloat((food.carbs * multiplier).toFixed(1)),
+        fat: parseFloat((food.fat * multiplier).toFixed(1)),
+        emoji: food.emoji,
+        time: new Date().toLocaleTimeString(undefined, {hour: '2-digit', minute:'2-digit'})
+      };
+
+      loggedFoods.push(logEntry);
+      saveLog();
+      updateDashboard();
+    }
+
+    // Quick log entire meals
+    function quickLogMeal(mealName, kcal, p, c, f) {
+      const logEntry = {
+        uniqueId: Date.now() + Math.random().toString(36).substr(2, 5),
+        name: mealName,
+        qty: 1,
+        unit: "serving",
+        calories: kcal,
+        protein: p,
+        carbs: c,
+        fat: f,
+        emoji: "🍲",
+        time: new Date().toLocaleTimeString(undefined, {hour: '2-digit', minute:'2-digit'})
+      };
+      loggedFoods.push(logEntry);
+      saveLog();
+      updateDashboard();
+    }
+
+    // Save and retrieve helper
+    function saveLog() {
+      localStorage.setItem("calorie_tracker_log", JSON.stringify(loggedFoods));
+    }
+
+    // Update main dashboard metrics
+    function updateDashboard() {
+      const profile = familyProfiles.find(p => p.id === activeProfileId);
+      if (!profile) return;
+
+      // Reset values
+      let totKcal = 0;
+      let totP = 0;
+      let totC = 0;
+      let totF = 0;
+
+      // Accumulate
+      loggedFoods.forEach(entry => {
+        totKcal += entry.calories;
+        totP += entry.protein;
+        totC += entry.carbs;
+        totF += entry.fat;
+      });
+
+      // Update text values
+      caloriesTotal.textContent = totKcal;
+      caloriesTargetText.textContent = profile.targetKcal;
+      
+      proteinTotal.textContent = totP.toFixed(1);
+      proteinTarget.textContent = profile.targetP;
+
+      carbsTotal.textContent = totC.toFixed(1);
+      carbsTarget.textContent = profile.targetC;
+
+      fatsTotal.textContent = totF.toFixed(1);
+      fatsTarget.textContent = profile.targetF;
+
+      // Calculate percentages
+      const kcalPercent = Math.min(Math.round((totKcal / profile.targetKcal) * 100), 100);
+      const protPercent = Math.min(Math.round((totP / profile.targetP) * 100), 100);
+      const carbPercent = Math.min(Math.round((totC / profile.targetC) * 100), 100);
+      const fatPercent = Math.min(Math.round((totF / profile.targetF) * 100), 100);
+
+      // UI progress fills
+      caloriePercentage.textContent = `${Math.round((totKcal / profile.targetKcal) * 100)}% Consumed`;
+      calorieProgressFill.style.width = `${kcalPercent}%`;
+      
+      // Warn when exceeding
+      calorieProgressFill.className = "progress-bar-fill";
+      if (totKcal > profile.targetKcal) {
+        calorieProgressFill.classList.add("danger");
+      } else if (totKcal > profile.targetKcal * 0.85) {
+        calorieProgressFill.classList.add("warning");
+      }
+
+      proteinFill.style.width = `${protPercent}%`;
+      carbsFill.style.width = `${carbPercent}%`;
+      fatsFill.style.width = `${fatPercent}%`;
+
+      // Render log listing
+      logList.innerHTML = "";
+      if (loggedFoods.length === 0) {
+        logList.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center; padding: 20px 0;">No foods logged today. Start logging above!</p>`;
+      } else {
+        // Render in reverse chronological order
+        [...loggedFoods].reverse().forEach(entry => {
+          const div = document.createElement("div");
+          div.className = "log-item";
+          div.innerHTML = `
+            <div class="log-item-details">
+              <span class="log-item-name">${entry.emoji} ${entry.name}</span>
+              <span class="log-item-subtext">${entry.qty} ${entry.unit} • P: ${entry.protein}g | C: ${entry.carbs}g | F: ${entry.fat}g • ${entry.time}</span>
+            </div>
+            <div class="log-item-right">
+              <span class="log-item-calories">${entry.calories} kcal</span>
+              <button class="delete-item-btn" title="Delete entry" onclick="deleteLogEntry('${entry.uniqueId}')">
+                <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+          `;
+          logList.appendChild(div);
+        });
+      }
+      lucide.createIcons();
+    }
+
+    // Delete Log Entry
+    window.deleteLogEntry = function(uniqueId) {
+      loggedFoods = loggedFoods.filter(entry => entry.uniqueId !== uniqueId);
+      saveLog();
+      updateDashboard();
+    };
+
+    // Start
+    window.addEventListener("DOMContentLoaded", initTracker);
+  </script>
+</body>
+</html>
