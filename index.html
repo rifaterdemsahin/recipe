@@ -190,8 +190,70 @@
     // Recipes database
     const recipesData = [
       {
+        id: "turkish_mixed_stew",
+        file: "turkish_mixed_stew.html",
+        image: "images/turkish_mixed_stew.jpg",
+        title: "Turkish Mixed Green Pea & Bean Stew",
+        turkishTitle: "Kıymalı Karışık Bezelye, Fasulye ve Nohut",
+        category: "turkish stew",
+        desc: "Hearty Turkish sulu yemek blending sweet peas, tender green beans, and chickpeas in a savory tomato-cumin minced beef base with lemon.",
+        prepTime: "20 mins",
+        cookTime: "35 mins",
+        servings: "4-6",
+        tools: ["stove", "air fryer", "fridge", "washing machine"],
+        ingredients: [
+          "250g Green peas (fresh or frozen)",
+          "200g Fresh green beans, cut in 1-inch pieces",
+          "1 can (400g) Chickpeas, drained & rinsed",
+          "200g Minced beef or lamb",
+          "1 Onion, finely chopped & 2 cloves garlic",
+          "1 potato, cubed & 1 carrot, diced",
+          "1.5 tbsp Tomato paste + 0.5 tbsp Pepper paste",
+          "3 tbsp Olive oil & 3.5 cups hot broth",
+          "1 tsp Cumin, 1 tsp paprika, salt, pepper",
+          "Juice of 1/2 fresh lemon"
+        ],
+        steps: [
+          "Roast Twist (Air Fryer): Toss diced potato and carrot in olive oil, roast in AIR FRYER at 200°C for 10 mins.",
+          "Sauté Meat Base: Brown minced beef in olive oil on the STOVE. Add onions and garlic until translucent.",
+          "Salça & Spices: Add tomato and pepper pastes, sauté for 2 mins. Add cumin and paprika.",
+          "Staggered Simmer: Add green beans and hot broth. Simmer for 10-12 mins until beans soften.",
+          "Add Peas & Chickpeas: Add peas, chickpeas, potatoes, and air-fried veggies. Simmer for 12-15 mins.",
+          "Finish: Squeeze in fresh lemon juice in last 3 mins. Rest 5 mins and serve hot with garlic yogurt!"
+        ]
+      },
+      {
+        id: "air_fryer_mushrooms",
+        file: "air_fryer_mushrooms.html",
+        image: "images/air_fryer_mushrooms.jpg",
+        title: "Air Fryer Garlic & Herb Mushrooms",
+        turkishTitle: "Hava Fritözünde Sarımsaklı Mantar",
+        category: "side",
+        desc: "Plump chestnut & button mushrooms tossed with olive oil, garlic butter, fresh thyme, and smoked paprika, roasted to golden perfection in 10 mins.",
+        prepTime: "5 mins",
+        cookTime: "10 mins",
+        servings: "4",
+        tools: ["air fryer", "fridge", "washing machine"],
+        ingredients: [
+          "400g Chestnut or button mushrooms, cleaned",
+          "2 tbsp Olive oil & 1 tbsp melted butter",
+          "3 cloves Garlic, minced",
+          "1 tsp Fresh thyme & 1/2 tsp smoked paprika",
+          "Sea salt and freshly ground black pepper",
+          "1 tbsp Chopped parsley & lemon juice"
+        ],
+        steps: [
+          "Prep: Wipe mushrooms clean with damp cloth (don't soak). Leave small whole, halve large ones.",
+          "Season: Whisk oil, butter, garlic, thyme, paprika, salt, and pepper in a bowl. Toss mushrooms thoroughly.",
+          "Air Fry: Place in single layer in AIR FRYER at 190°C. Roast for 10 minutes total.",
+          "Shake: Shake basket vigorously at 5-minute mark for even golden browning.",
+          "Serve: Pour into bowl with pan juices, garnish with fresh parsley and a squeeze of lemon juice."
+        ]
+      },
+      {
         id: "rice",
         file: "rice.html",
+        image: "images/rice.jpg",
         title: "Classic Turkish Rice",
         turkishTitle: "Pirinç Pilavı",
         category: "side",
@@ -221,6 +283,7 @@
       {
         id: "ice_cream",
         file: "ice_cream.html",
+        image: "images/ice_cream.jpg",
         title: "Two-Ingredient Ice Cream",
         turkishTitle: "Pratik Dondurma",
         category: "dessert",
@@ -244,6 +307,7 @@
       {
         id: "turkish_chickpeas",
         file: "turkish_chickpeas.html",
+        image: "images/turkish_chickpeas.jpg",
         title: "Turkish Chickpea Stew",
         turkishTitle: "Etli Nohut Yemeği",
         category: "turkish stew",
@@ -276,6 +340,7 @@
       {
         id: "turkish_spinach",
         file: "turkish_spinach.html",
+        image: "images/turkish_spinach.jpg",
         title: "Turkish Minced Spinach",
         turkishTitle: "Kıymalı Ispanak Yemeği",
         category: "turkish stew",
@@ -309,6 +374,7 @@
       {
         id: "turkish_peas",
         file: "turkish_peas.html",
+        image: "images/turkish_peas.jpg",
         title: "Turkish Green Pea Stew",
         turkishTitle: "Etli Bezelye Yemeği",
         category: "turkish stew",
@@ -681,6 +747,9 @@
         if (recipe.category === "side") badgeClass = "badge-side";
         
         card.innerHTML = `
+          <div class="recipe-card-img-wrap">
+            <img src="${recipe.image}" alt="${recipe.title}" class="recipe-card-img" loading="lazy">
+          </div>
           <div class="recipe-card-header">
             <span class="recipe-badge ${badgeClass}">${recipe.category}</span>
             <h3 class="recipe-title">${recipe.title}</h3>

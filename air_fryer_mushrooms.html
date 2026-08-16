@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Fryer Garlic & Herb Roasted Mushrooms - Nefis Kitchen</title>
+  <meta name="description" content="Quick and crispy Air Fryer Garlic and Herb Mushrooms recipe. Golden roasted button mushrooms ready in 10 minutes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="shopping_list.html" class="nav-link">Shopping List</a></li>
+        <li><a href="calories.html" class="nav-link">Calorie Counter</a></li>
+        <li><a href="recipes/air_fryer_mushrooms.md" target="_blank" class="nav-link">Raw Recipe (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="recipe-badge badge-side">Air Fryer Side</div>
+      <h1><span>Air Fryer Garlic & Herb Mushrooms</span></h1>
+      <p class="recipe-turkish-title">Hava Fritözünde Sarımsaklı Baharatlı Mantar</p>
+      <p class="hero-subtitle">Plump whole chestnut and button mushrooms tossed in olive oil, garlic butter, fresh thyme, and smoked paprika, roasted to golden caramelized perfection in just 10 minutes.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 800px;">
+    
+    <!-- Food Visual Hero Card -->
+    <div class="recipe-hero-image-wrap">
+      <img src="images/air_fryer_mushrooms.jpg" alt="Air Fryer Garlic & Herb Roasted Mushrooms" class="recipe-hero-image" id="recipeVisualHero">
+    </div>
+
+    <div class="day-detail-panel" style="padding: 30px; margin-bottom: 30px;">
+      
+      <div class="modal-detail-meta" style="margin-bottom: 24px;">
+        <div class="meta-box">
+          <div class="meta-box-label">Prep Time</div>
+          <div class="meta-box-value">5 mins</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">Cook Time</div>
+          <div class="meta-box-value">10 mins</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">Servings</div>
+          <div class="meta-box-value">4 servings</div>
+        </div>
+      </div>
+
+      <!-- Pro-Tips Card -->
+      <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 14px; padding: 18px; margin-bottom: 24px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-rice); margin-bottom: 8px;">
+          <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+          <span>Air Fryer Roasting Secrets</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+          <strong>No Soaking:</strong> Wipe mushrooms with a damp cloth instead of washing in water to prevent sogginess. Keep small mushrooms whole and shake the basket at the 5-minute mark for even caramelization on all sides.
+        </p>
+      </div>
+
+      <div class="modal-section-title">
+        <i data-lucide="shopping-basket" style="color: #ff8e53;"></i>
+        <span>Ingredients Checklist</span>
+      </div>
+      <ul class="ingredients-checklist" id="ingredientsList">
+        <!-- JS populated checklist -->
+      </ul>
+
+      <div class="modal-section-title">
+        <i data-lucide="cooking-pot" style="color: #ff8e53;"></i>
+        <span>Step-by-Step Cooking Guide</span>
+      </div>
+      <ul class="steps-list" id="stepsList">
+        <!-- JS populated steps -->
+      </ul>
+
+    </div>
+
+    <!-- Interactive Feedback Section -->
+    <section class="feedback-section">
+      <h3><i data-lucide="message-square"></i>Recipe Comments & Reviews</h3>
+      <p style="font-size:14px; color: var(--text-muted); margin-bottom: 15px;">
+        How did your air fryer mushrooms roast? Leave your comments and pairing suggestions.
+      </p>
+
+      <form class="feedback-form" id="feedbackForm">
+        <div class="feedback-input-row">
+          <input type="text" id="feedbackName" class="feedback-input" placeholder="Your Name" required>
+        </div>
+        <textarea id="feedbackText" class="feedback-input" placeholder="Feedback or pairing tips..." required></textarea>
+        <button type="submit" class="feedback-submit-btn">Submit Feedback</button>
+      </form>
+
+      <h4 style="font-family:var(--font-title); font-size:15px; margin-bottom: 10px;">User Reviews:</h4>
+      <div class="feedback-list" id="feedbackList">
+        <!-- Feedbacks will be populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    const recipeId = 'air_fryer_mushrooms';
+    const dayKey = `feedback-recipe-${recipeId}`;
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('feedbackName');
+    const textInput = document.getElementById('feedbackText');
+    const list = document.getElementById('feedbackList');
+
+    const ingredients = [
+      "400g Chestnut or button mushrooms (cleaned & stems trimmed)",
+      "2 tbsp Extra virgin olive oil",
+      "1 tbsp Butter, melted",
+      "3 cloves Garlic, finely minced",
+      "1 tsp Fresh thyme leaves (or 1/2 tsp dried thyme)",
+      "1/2 tsp Smoked paprika",
+      "1/4 tsp Red chili flakes (optional)",
+      "1/2 tsp Sea salt & cracked black pepper",
+      "1 tbsp Fresh chopped parsley",
+      "1 tbsp Fresh lemon juice or balsamic drizzle"
+    ];
+
+    const steps = [
+      "Clean: Wipe mushrooms gently with a damp paper towel to remove any dirt. Trim dry stem ends. Leave small mushrooms whole, halve large ones.",
+      "Toss Seasonings: In a bowl, whisk olive oil, melted butter, minced garlic, thyme, smoked paprika, salt, and pepper. Add mushrooms and toss thoroughly to coat.",
+      "Preheat Air Fryer: Preheat your AIR FRYER to 190°C (375°F) for 2 minutes.",
+      "Air Fry: Place mushrooms in a single layer in the air fryer basket. Roast for 10 minutes total.",
+      "Shake Basket: Shake basket vigorously halfway through (at 5 minutes) to ensure even browning and distribute the buttery juices.",
+      "Garnish & Serve: Pour into a warm serving bowl with pan juices. Sprinkle with fresh parsley and a squeeze of lemon. Serve immediately!"
+    ];
+
+    const defaultComments = [
+      { name: "Chef Selin", date: "Aug 16, 2026", text: "Ready in 10 minutes with barely any cleanup! The garlic and thyme aroma from the air fryer is sensational." }
+    ];
+
+    function initRecipe() {
+      const ingList = document.getElementById('ingredientsList');
+      ingredients.forEach((ing, i) => {
+        const li = document.createElement('li');
+        li.className = 'ingredient-item';
+        li.innerHTML = `
+          <div class="checkbox-custom"><i data-lucide="check"></i></div>
+          <span class="ingredient-text">${ing}</span>
+        `;
+        li.addEventListener('click', () => li.classList.toggle('checked'));
+        ingList.appendChild(li);
+      });
+
+      const stList = document.getElementById('stepsList');
+      steps.forEach((step, i) => {
+        const li = document.createElement('li');
+        li.className = 'step-item';
+        if (i === 0) li.classList.add('active');
+        li.innerHTML = `
+          <div class="step-number">${i + 1}</div>
+          <div class="step-content">${step}</div>
+        `;
+        li.addEventListener('click', () => {
+          li.classList.toggle('completed');
+          if (li.classList.contains('completed')) {
+            li.classList.remove('active');
+            const next = li.nextElementSibling;
+            if (next && !next.classList.contains('completed')) {
+              next.classList.add('active');
+            }
+          } else {
+            li.classList.add('active');
+          }
+        });
+        stList.appendChild(li);
+      });
+
+      loadFeedbacks();
+    }
+
+    function loadFeedbacks() {
+      let data = localStorage.getItem(dayKey);
+      if (!data) {
+        localStorage.setItem(dayKey, JSON.stringify(defaultComments));
+        data = JSON.stringify(defaultComments);
+      }
+      const comments = JSON.parse(data);
+      list.innerHTML = "";
+      
+      comments.forEach(c => {
+        const bubble = document.createElement('div');
+        bubble.className = 'feedback-bubble';
+        bubble.innerHTML = `
+          <div class="feedback-bubble-header">
+            <span class="feedback-bubble-name">${c.name}</span>
+            <span>${c.date}</span>
+          </div>
+          <p class="feedback-bubble-text">${c.text}</p>
+        `;
+        list.appendChild(bubble);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newComment = {
+        name: nameInput.value.trim(),
+        date: new Date().toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}),
+        text: textInput.value.trim()
+      };
+      
+      const current = JSON.parse(localStorage.getItem(dayKey) || "[]");
+      current.push(newComment);
+      localStorage.setItem(dayKey, JSON.stringify(current));
+      
+      nameInput.value = "";
+      textInput.value = "";
+      loadFeedbacks();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initRecipe();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

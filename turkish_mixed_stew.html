@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turkish Mixed Green Pea, Bean & Chickpea Stew Recipe - Nefis Kitchen</title>
+  <meta name="description" content="Hearty Turkish mixed stew recipe combining green peas, green beans, and chickpeas with minced beef, potatoes, and cumin.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Shared Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared Top Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span class="brand-text">Nefis Kitchen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home Portal</a></li>
+        <li><a href="shopping_list.html" class="nav-link">Shopping List</a></li>
+        <li><a href="calories.html" class="nav-link">Calorie Counter</a></li>
+        <li><a href="recipes/turkish_mixed_stew.md" target="_blank" class="nav-link">Raw Recipe (MD)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: 40px 0 20px;">
+    <div class="container">
+      <div class="recipe-badge badge-stew">Turkish Stew Mix</div>
+      <h1><span>Turkish Mixed Legume & Veggie Stew</span></h1>
+      <p class="recipe-turkish-title">Kıymalı Karışık Bezelye, Taze Fasulye ve Nohut Yemeği</p>
+      <p class="hero-subtitle">The ultimate Turkish home-style fusion: sweet green peas, snappy green beans, and tender chickpeas simmered in a savory tomato-cumin meat broth with diced potatoes, carrots, and a bright lemon finish.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 800px;">
+    
+    <!-- Food Visual Hero Card -->
+    <div class="recipe-hero-image-wrap">
+      <img src="images/turkish_mixed_stew.jpg" alt="Turkish Mixed Green Pea, Green Bean & Chickpea Stew" class="recipe-hero-image" id="recipeVisualHero">
+    </div>
+
+    <div class="day-detail-panel" style="padding: 30px; margin-bottom: 30px;">
+      
+      <div class="modal-detail-meta" style="margin-bottom: 24px;">
+        <div class="meta-box">
+          <div class="meta-box-label">Prep Time</div>
+          <div class="meta-box-value">20 mins</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">Cook Time</div>
+          <div class="meta-box-value">35 mins</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">Servings</div>
+          <div class="meta-box-value">4-6 servings</div>
+        </div>
+      </div>
+
+      <!-- Pro-Tips Card -->
+      <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 14px; padding: 18px; margin-bottom: 24px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-stew); margin-bottom: 8px;">
+          <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+          <span>Chef's Trio Mix Rule</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+          <strong>Stagger Cook Times:</strong> Simmer the cut green beans and carrots in the tomato base for 10-12 mins first. Then add pre-cooked chickpeas and green peas for the final 12-15 mins so everything reaches peak tenderness together. Add a pinch of ground cumin (<em>kimyon</em>) and finish with fresh lemon juice.
+        </p>
+      </div>
+
+      <div class="modal-section-title">
+        <i data-lucide="shopping-basket" style="color: #ff8e53;"></i>
+        <span>Ingredients Checklist</span>
+      </div>
+      <ul class="ingredients-checklist" id="ingredientsList">
+        <!-- JS populated checklist -->
+      </ul>
+
+      <div class="modal-section-title">
+        <i data-lucide="cooking-pot" style="color: #ff8e53;"></i>
+        <span>Step-by-Step Cooking Guide</span>
+      </div>
+      <ul class="steps-list" id="stepsList">
+        <!-- JS populated steps -->
+      </ul>
+
+    </div>
+
+    <!-- Interactive Feedback Section -->
+    <section class="feedback-section">
+      <h3><i data-lucide="message-square"></i>Recipe Comments & Community Reviews</h3>
+      <p style="font-size:14px; color: var(--text-muted); margin-bottom: 15px;">
+        Have you cooked this Turkish legume trio mix? Share your cooking tweaks or feedback below.
+      </p>
+
+      <form class="feedback-form" id="feedbackForm">
+        <div class="feedback-input-row">
+          <input type="text" id="feedbackName" class="feedback-input" placeholder="Your Name" required>
+        </div>
+        <textarea id="feedbackText" class="feedback-input" placeholder="How did your mixed stew turn out?..." required></textarea>
+        <button type="submit" class="feedback-submit-btn">Submit Feedback</button>
+      </form>
+
+      <h4 style="font-family:var(--font-title); font-size:15px; margin-bottom: 10px;">User Reviews:</h4>
+      <div class="feedback-list" id="feedbackList">
+        <!-- Feedbacks will be populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nefis Kitchen. Built with Antigravity AI.</p>
+    </div>
+  </footer>
+
+  <script>
+    const recipeId = 'turkish_mixed_stew';
+    const dayKey = `feedback-recipe-${recipeId}`;
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('feedbackName');
+    const textInput = document.getElementById('feedbackText');
+    const list = document.getElementById('feedbackList');
+
+    const ingredients = [
+      "250g Green peas (fresh or frozen)",
+      "200g Fresh green beans (trimmed and cut into 1-2 inch pieces)",
+      "1 can (400g) Chickpeas (rinsed and drained)",
+      "200g Minced beef or lamb",
+      "1 Onion, finely chopped",
+      "2 cloves Garlic, minced",
+      "1 potato, cubed (1.5 cm)",
+      "1 carrot, diced into rounds",
+      "1.5 tbsp Tomato paste (salça)",
+      "0.5 tbsp Turkish red pepper paste (biber salçası)",
+      "3 tbsp Olive oil or butter",
+      "3.5 cups Hot broth or water",
+      "1 tsp Ground cumin (kimyon) & 1 tsp sweet paprika",
+      "Salt and freshly cracked black pepper",
+      "Juice of 1/2 fresh lemon (for finishing)"
+    ];
+
+    const steps = [
+      "Roast Twist (Air Fryer): Toss diced potato and carrot cubes in 1 tsp olive oil and roast in the AIR FRYER at 200°C for 10 minutes to caramelize.",
+      "Sauté Meat Base: Brown the minced beef in olive oil on the STOVE (5 mins). Add chopped onion and garlic; sauté until translucent.",
+      "Pastes & Aromatics: Stir in tomato paste and red pepper paste; cook for 2 minutes to eliminate raw bitterness. Season with cumin, paprika, salt, and pepper.",
+      "Staggered Simmer (Part 1): Add cut green beans and carrots (if not air-fried) with 3.5 cups hot broth. Bring to a boil, cover, and simmer for 10-12 minutes.",
+      "Combine Legumes (Part 2): Stir in the green peas, drained chickpeas, and diced potatoes (plus roasted air fryer veggies). Simmer for 12-15 minutes until tender.",
+      "Finish & Rest: Squeeze in fresh lemon juice in the final 3 minutes. Rest stew for 5 minutes off heat. Serve hot with Turkish yogurt and bread or rice pilaf."
+    ];
+
+    const defaultComments = [
+      { name: "Erdem", date: "Aug 16, 2026", text: "Combining green beans with peas and chickpeas is brilliant! Staggering the cooking times kept the peas tender without getting mushy." },
+      { name: "Merve", date: "Aug 16, 2026", text: "The lemon juice and cumin finish really tied the three vegetables together. A staple sulu yemek!" }
+    ];
+
+    function initRecipe() {
+      const ingList = document.getElementById('ingredientsList');
+      ingredients.forEach((ing, i) => {
+        const li = document.createElement('li');
+        li.className = 'ingredient-item';
+        li.innerHTML = `
+          <div class="checkbox-custom"><i data-lucide="check"></i></div>
+          <span class="ingredient-text">${ing}</span>
+        `;
+        li.addEventListener('click', () => li.classList.toggle('checked'));
+        ingList.appendChild(li);
+      });
+
+      const stList = document.getElementById('stepsList');
+      steps.forEach((step, i) => {
+        const li = document.createElement('li');
+        li.className = 'step-item';
+        if (i === 0) li.classList.add('active');
+        li.innerHTML = `
+          <div class="step-number">${i + 1}</div>
+          <div class="step-content">${step}</div>
+        `;
+        li.addEventListener('click', () => {
+          li.classList.toggle('completed');
+          if (li.classList.contains('completed')) {
+            li.classList.remove('active');
+            const next = li.nextElementSibling;
+            if (next && !next.classList.contains('completed')) {
+              next.classList.add('active');
+            }
+          } else {
+            li.classList.add('active');
+          }
+        });
+        stList.appendChild(li);
+      });
+
+      loadFeedbacks();
+    }
+
+    function loadFeedbacks() {
+      let data = localStorage.getItem(dayKey);
+      if (!data) {
+        localStorage.setItem(dayKey, JSON.stringify(defaultComments));
+        data = JSON.stringify(defaultComments);
+      }
+      const comments = JSON.parse(data);
+      list.innerHTML = "";
+      
+      comments.forEach(c => {
+        const bubble = document.createElement('div');
+        bubble.className = 'feedback-bubble';
+        bubble.innerHTML = `
+          <div class="feedback-bubble-header">
+            <span class="feedback-bubble-name">${c.name}</span>
+            <span>${c.date}</span>
+          </div>
+          <p class="feedback-bubble-text">${c.text}</p>
+        `;
+        list.appendChild(bubble);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newComment = {
+        name: nameInput.value.trim(),
+        date: new Date().toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}),
+        text: textInput.value.trim()
+      };
+      
+      const current = JSON.parse(localStorage.getItem(dayKey) || "[]");
+      current.push(newComment);
+      localStorage.setItem(dayKey, JSON.stringify(current));
+      
+      nameInput.value = "";
+      textInput.value = "";
+      loadFeedbacks();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initRecipe();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

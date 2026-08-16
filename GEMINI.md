@@ -35,9 +35,11 @@ This repository contains recipe guides and a premium web-based interface for man
 
 ## 📁 Repository Structure
 - `index.html` - The main web portal with global header, search, and dynamic recipe rendering.
-- `recipes/` - Directory containing raw markdown recipes for local reference or offline reading.
   - `recipes/rice.md`
   - `recipes/ice_cream.md`
   - `recipes/turkish_chickpeas.md`
   - `recipes/turkish_spinach.md`
   - `recipes/turkish_peas.md`
+  - `recipes/turkish_mixed_stew.md`
+  - `recipes/air_fryer_mushrooms.md`
+- `images/` - High resolution food visuals and recipe demonstration photography.
